@@ -1,5 +1,7 @@
 # Welcome to wiki for Irena, Nika, and Indra packages by Jan Ilavsky, APS, ANL!
 
+About author: <http://usaxs.xray.aps.anl.gov/staff/ilavsky/>
+
 ## Introduction 
 
 **Small-angle scattering** : is method of measurement of large size features in sample (typically 1 nm to 25 micrometers) using X-ray, neutron or light scattering. 
