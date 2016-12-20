@@ -4,7 +4,7 @@
 
 **Small-angle scattering** : is method of measurement of large size features in sample (typically 1 nm to 25 micrometers) using X-ray, neutron or light scattering. 
 
-** Wide angle scattering** : aka "powder diffraction", is method of measurement of scattering from 1 nm to 0.1 nm length-scales in the sample, typically measurement of diffraction peaks from crystalline phases, but also from amorphous phases and liquids. 
+**Wide angle scattering** : aka "powder diffraction", is method of measurement of scattering from 1 nm to 0.1 nm length-scales in the sample, typically measurement of diffraction peaks from crystalline phases, but also from amorphous phases and liquids. 
 
 **Igor Pro** : is platform/programming environment used by all the packages. You can find details here :  <https://www.wavemetrics.com/index.html>
 
