@@ -1,5 +1,7 @@
 # Irena package capabilities
 
+Main Irena page <http://usaxs.xray.aps.anl.gov/staff/ilavsky/irena.html>
+
 Irena package has been in development since about 2000 and over the years if became "toolbox" of choice among small-angle scattering community for analysis of complex systems in materials science, chemistry, physics, metallurgy, and many other fields. It provides number of tools which enable users to import data, modify as needed and analyze with various methods. Basic listing of available tools is here:
 
 ##Analysis tools 
