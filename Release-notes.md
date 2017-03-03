@@ -1,4 +1,10 @@
 # Release notes for the packages
+## Master modifications - changes since the last release (2017-02-22)
+### Irena: 
+Improved speed of slit smearing, all modeling of slit smeared data should be ~6x faster. Especially fitting. 
+Unified fit - fixed modeling/fitting of slit smeared data - Qmax now does not have to be 3x larger than Slit length. Data are silently extended, modeled, smeared and truncated, same as modeling II. 
+
+
 ## 2017-02-22, Irena 2.62, Nika 1.75, and Indra 1.90
 ### Irena
 * Updated manual
