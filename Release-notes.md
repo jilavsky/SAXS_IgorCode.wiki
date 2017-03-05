@@ -1,8 +1,16 @@
 # Release notes for the packages
 ## Master modifications - changes since the last release (2017-02-22)
 ### Irena 
-* Increased speed of slit smearing, all packages work with slit smeared data should be ~6x faster. Especially fitting. 
-* Unified fit - improved handling of slit smeared data - Qmax for modeling and fitting now does not have to be larger than 3 x Slit length. Data are silently extended, modeled, smeared, and truncated, same process as Modeling II. 
+* Monthly version check - using Github IgorInstallerCofing.xml to read the latest release version info. 
+* Fixed more slow debugging calls, most tools should see improvement in speed, thanks to speedup of data selection functions used by practically every tool. 
+* Optimized slit smearing function, slit smearing the data should be up to 6x faster. All packages working with slit smeared data should be faster. Especially fitting of slit smeared data. 
+* Unified fit - removed requirement that modeled Qmax is larger than 3*slit length for slit smeared data. Qmax for modeling and fitting now can be anything reasonable. Data are silently extended, modeled, smeared, and truncated, same method as Modeling II. 
+* Size distribution - removed requirement that modeled Qmax is larger than 3*slit length for slit smeared data. Qmax for modeling now can be anything reasonable. Data are silently extended, modeled, smeared, and truncated, same method as Modeling II. 
+* Size distribution - Optimized speed (~2x improvement).
+* Data merging - added name modifier string and defaulted to new folder name even for QRS name systems. 
+
+### Nika 
+* Monthly version check - using Github IgorInstallerCofing.xml to read the latest release version info. 
 
 
 ## 2017-02-22, Irena 2.62, Nika 1.75, and Indra 1.90
