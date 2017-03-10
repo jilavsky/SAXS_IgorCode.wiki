@@ -1,5 +1,9 @@
 # Release notes for the packages
 ## Master modifications - changes since the last release (2017-02-22)
+
+### ALL 
+Created new GH repo for manuals and created web site for the users: http://saxs-igorcodedocs.readthedocs.io/en/latest/ . The site contains port of current manuals version at this moment and they are bing fixed up. Eventually, main manuals location in the future. 
+
 ### Irena 
 * Monthly version check - using Github IgorInstallerCofing.xml to read the latest release version info. 
 * Fixed more slow debugging calls, most tools should see improvement in speed, thanks to speedup of data selection functions used by practically every tool. 
