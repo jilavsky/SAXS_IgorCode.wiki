@@ -1,4 +1,4 @@
-# Release notes for the packages
+# Release notes
 ## Master modifications - changes since the last release (2017-02-22)
 
 ### ALL 
