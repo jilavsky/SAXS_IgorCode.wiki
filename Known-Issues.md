@@ -6,4 +6,4 @@ This is known issue on high-resolution displays in Igor Pro 7 on Windows. Note, 
 As noted, the solution is to change the relative font size used for display and compensate with lower screen resolution. Or buy a Mac where this si not problem... 
 
 ****
-Requests on this subject seem frequent now. Recent user using 125-inch display with 1920 * 1080 resolution had issues with incorrectly sized panel content while using (by Win10) recommended "Change the size of text, apps and other items:" of 125%, change of this value to 100% caused Igor Panels to behave correctly.  
+3/16/2017: Requests on this subject seem frequent now. Recent user using 125-inch display with 1920 * 1080 resolution had issues with incorrectly sized panel content while using (by Win10) recommended "Change the size of text, apps and other items:" of 125%, change of this value to 100% caused Igor Panels to behave correctly.  
