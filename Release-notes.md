@@ -1,8 +1,10 @@
 # Release notes
-## Master modifications - changes since the last release (2017-02-22)
+## Master modifications - changes since the last release (2017-03-18)
 
+
+## 2017-03-18 Beta release of Irena 2.63 and Nika 1.76:
 ### ALL 
-Created new GH repo for manuals and created web site for the users: http://saxs-igorcodedocs.readthedocs.io/ . The site contains port of current manuals version at this moment and they are bing fixed up. Eventually, main manuals location in the future. 
+Created new GH repo for manuals and created web site for the users: http://saxs-igorcodedocs.readthedocs.io/ . The site contains port of current manuals version - 3/18/2017 released version 1.1.0 of the web based manuals as stable and they now contain basic index and all prior information. This is now main location for these manuals. 
 
 ### Irena 
 * Monthly version check - using Github IgorInstallerCofing.xml to read the latest release version info. 
