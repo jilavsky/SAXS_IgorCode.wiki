@@ -1,5 +1,5 @@
 # Release notes
-## Master modifications - changes since the last release
+
 ### 2017-05-01
 
 ## Release of Irena 2.64 and Nika 1.77, Indra 1.92
