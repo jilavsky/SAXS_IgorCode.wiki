@@ -20,6 +20,7 @@ Created new GH repo for manuals and created web site for the users: http://saxs-
 * Completely removed Modeling I - about 2k lines of code. Moved code where needed and removed about 3 ipf files from loading. 
 
 ### Nika 
+* Made Igor 7 compatible ONLY. Thanks to GeneralProcedures changes will not work on Igor 6. 
 * Monthly version check - using Github IgorInstallerCofing.xml to read the latest release version info. 
 * Added buttons with links to web based manual pages to each tool.
 
