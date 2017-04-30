@@ -2,22 +2,29 @@
 ## Master modifications - changes since the last release (2017-03-18)
 ### TBA
 
-## 2017-03-18 Beta release of Irena 2.63 and Nika 1.76 (no change to Indra)
+## 2017-05-1 Release of Irena 2.64 and Nika 1.77, Indra 1.92
 ### ALL 
-Created new GH repo for manuals and created web site for the users: http://saxs-igorcodedocs.readthedocs.io/ . The site contains port of current manuals version - 3/18/2017 released version 1.1.0 of the web based manuals as stable and they now contain basic index and all prior information. This is now main location for these manuals. 
+Created new GH repo for manuals and created web site for the users: http://saxs-igorcodedocs.readthedocs.io/ . The site contains port of current manuals version - released version 1.1.0 of the web based manuals as stable and they now contain index and all prior information. This is now main location for these manuals. 
 
 ### Irena 
+* Made Igor 7 compatible ONLY. Thanks to GeneralProcedures changes will not work on Igor 6. 
+* Added buttons with links to web based manual pages to each tool.
 * Monthly version check - using Github IgorInstallerCofing.xml to read the latest release version info. 
 * Fixed more slow debugging calls, most tools should see improvement in speed, thanks to speedup of data selection functions used by practically every tool. 
 * Optimized slit smearing function, slit smearing the data should be up to 6x faster. All packages working with slit smeared data should be faster. Especially fitting of slit smeared data. 
 * Unified fit - removed requirement that modeled Qmax is larger than 3*slit length for slit smeared data. Qmax for modeling and fitting now can be anything reasonable. Data are silently extended, modeled, smeared, and truncated, same method as Modeling II. 
 * Size distribution - removed requirement that modeled Qmax is larger than 3*slit length for slit smeared data. Qmax for modeling now can be anything reasonable. Data are silently extended, modeled, smeared, and truncated, same method as Modeling II. 
-* Size distribution - Optimized speed (~2x improvement).
+* Size distribution - Optimized speed (~2x improvement). Removed limitation that Qmax > 3*slit length for slit smeared data.
+* Size distribution - fixed bug introduced in MaximumEntropy
 * Data merging - added name modifier string and defaulted to new folder name even for QRS name systems. 
+* Completely removed Modeling I - about 2k lines of code. Moved code where needed and removed about 3 ipf files from loading. 
 
 ### Nika 
 * Monthly version check - using Github IgorInstallerCofing.xml to read the latest release version info. 
+* Added buttons with links to web based manual pages to each tool.
 
+### Indra
+* Igor 7 required now. 
 
 ## 2017-02-22, Irena 2.62, Nika 1.75, and Indra 1.90
 ### Irena
