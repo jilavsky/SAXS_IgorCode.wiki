@@ -1,8 +1,8 @@
 # Release notes
-## Master modifications - changes since the last release (2017-03-18)
-### TBA
+## Master modifications - changes since the last release
+### 2017-05-01
 
-## 2017-05-1 Release of Irena 2.64 and Nika 1.77, Indra 1.92
+## Release of Irena 2.64 and Nika 1.77, Indra 1.92
 ### ALL 
 Created new GH repo for manuals and created web site for the users: http://saxs-igorcodedocs.readthedocs.io/ . The site contains port of current manuals version - released version 1.1.0 of the web based manuals as stable and they now contain index and all prior information. This is now main location for these manuals. 
 
