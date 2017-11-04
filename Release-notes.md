@@ -8,8 +8,8 @@
 * Internal changes and improvements resulting in less and cleaner code. 
 * Promoted required minimum version to 7.05 due to bug in Igor prior of this version. 
 * Panels now restore prior size and position. This is set when you drag lower-right corner to scale them up. Data stored on the user computer and size is limited to 50% width and 90% height of current screen size. Hold down any modifier key and size will be reset to original default state. 
-* Added Update Message to CheckForUpdate code. If present, it will display a message for users. 
-* Removed pdf manual from distribution. It is obsolete, use on-line version and if needed, download pdf from the on-line source.  
+* Added Update Message to CheckForUpdate code. If file is present in GH depository, it will display a message for users. 
+* Removed pdf manual from distribution. It was obsolete, use on-line version and if needed, download pdf from the on-line source.  
 
 ### Irena 
 * Merge two data sets - added option of sorting qrs names by xyz_string, needed for Nika. Added SMR and DSM data to USAXS.
