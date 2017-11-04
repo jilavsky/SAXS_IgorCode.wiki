@@ -7,7 +7,7 @@
 * Web site for the manual: http://saxs-igorcodedocs.readthedocs.io/ is now the only maintained manual for Irena, Nika and in the future Indra. These manuals version 1.3.0 is version which belongs to November 2017 releases. 
 * Internal changes and improvements resulting in less and cleaner code. 
 * Promoted required minimum version to 7.05 due to bug in Igor prior of this version. 
-* Panels now restore prior size and position. This is set when you drag lower-left corner to scale them up. Data stored on the user computer and size is limited to 50% width and 90% height of current screen size. Hold down any modifier key and size will be reset to original default state. 
+* Panels now restore prior size and position. This is set when you drag lower-right corner to scale them up. Data stored on the user computer and size is limited to 50% width and 90% height of current screen size. Hold down any modifier key and size will be reset to original default state. 
 * Added Update Message to CheckForUpdate code. If present, it will display a message for users. 
 * Removed pdf manual from distribution. It is obsolete, use on-line version and if needed, download pdf from the on-line source.  
 
