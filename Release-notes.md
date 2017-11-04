@@ -1,5 +1,45 @@
 # Release notes
 
+### 2017-11-05
+
+## Release of Irena 2.65 and Nika 1.78, Indra 1.93
+### ALL 
+Web site for the manual: http://saxs-igorcodedocs.readthedocs.io/ is nw the only maintained manual for Irena, Nika and in the future Indra. The site updated manuals version - released version 1.3.0 of the web based manuals is version which belongs to November 2017 releases. 
+
+### Irena 
+* Promoted required minimum version to 7.05 due to bug in Igor prior of this version. 
+* Panels now restore prior size and position. This is set when you drag lower-left corner to scale them up. Data stored on the user computer and size is limited to 50% width and 90% height of current screen size. Hold down any modifier key and size will be reset to original default state. 
+* Merge two data sets - added option of sorting qrs names by xyz_string, needed for Nika. Added SMR and DSM data to USAXS.
+* Modeling - added calculation of Rg for size distributions. Requested by Dale Schaefer. 
+* Unified fit - changes to two phase systems requested by Dale. Added ability to handle multiple levels at the same time where possible… 
+* Data merging tool - modified Optimize code to prevent failures, hopefully improved fitting capabilities. 
+* WAXS - Added option to import free AMS diffraction data (http://rruff.geo.arizona.edu/AMS/result.php) - this database contains d, hkl, intensities for minerals. 
+* All packages - internal changes and improvements resulting in less and cleaner code. 
+* Removed pdf manual from distribution. It is obsolete, use on-line version and if needed, download pdf from the on-line source.  
+* Added Update Message to CheckForUpdate code. If present, it will display a message for users. 
+* ASCII exporter - added export of GSAS-II xye data file. 
+
+### Nika 
+* Promoted required minimum version to 7.05 due to bug in Igor prior of this version. 
+* Added restore of prior size of panels when user closes and reopens a tool. Data stored in the current Igor experiment. Size limited to 50% width and 90% height. Hold down any modifier key and size will be reset to original default state. 
+* Added ColorTable to preferences, Saved every time color table is changed and restored as needed. Should change the Panel GUI and colors of graph, if exists. 
+* Modified folder name length - now each segments (_C, sectors, etc) will use longest possible part of the input file name, previously was limited to 17 characters. This allows longest user input names, but different directions may have different length of name allowed as the strings are different length. _C is shortest, in this case the length of name is about 29 characters. 
+* Added ability to read multidimensional data from Nexus. Up to 4D data can be read, index 0 is first, index 2 second index, next two indexes are the image points. Standard. 3D data have only index1 (index0=0), 2D data have both indexes=0. 
+* 9ID support - will keep the _270_30 sector of SAXS data for use with desmeared USAXS data. 
+Added UserSamplename string to each folder for long names. 
+* Changed and streamlined 9IDC support package to have less controls and be more robust. Reads parameters from each file. 
+* Removed pdf manual from distribution. It is obsolete, use on-line version and if needed, download pdf from the on-line source.  
+* Added Update Message to CheckForUpdate code. If present, it will display a message for users. 
+
+### Indra
+* Promoted required minimum version to 7.05 due to bug in Igor prior of this version. 
+* Added restore of prior size of panels when user closes and reopens a tool. Data stored in the current Igor experiment. Size limited to 50% width and 90% height. Hold down any modifier key and size will be reset to original default state. 
+* Added Desmearing to Data reduction as final step. Saves both SMR and DSM data. Contains much less choices as USAXS is reasonably stable and choices are known. May fail for border cases. 
+* Added UserSamplename string to each folder for long names. 
+* Removed pdf manual from distribution.It is obsolete, use on-line version and if needed, download pdf from the on-line source.  
+
+
+
 ### 2017-05-01
 
 ## Release of Irena 2.64 and Nika 1.77, Indra 1.92
