@@ -1,6 +1,6 @@
 # Nika package capabilities
 
-Main Nika page http://usaxs.xray.aps.anl.gov/staff/ilavsky/nika.html
+Main Nika page https://usaxs.xray.aps.anl.gov/software/nika
 
 Nika package has been developed to convert 2D (area detector data) to 1D intensity "lineouts". While its main application is for small-angle scattering, Nika can handle data for wide-angle scattering (WAXS, powder diffraction,...) as well as grazing incidence SAXS/WAXS. 
 
