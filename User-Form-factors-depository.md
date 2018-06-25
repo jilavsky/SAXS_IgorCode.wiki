@@ -1,0 +1,2 @@
+# User form factors for Irena
+This is location where I can add form factor functions for use in "User From factor" setting in Modeling package (tool) in Irena. If you have any form factors to contribute, please send them to ilavsky@aps.anl.gov. You may be able to help other users.  
