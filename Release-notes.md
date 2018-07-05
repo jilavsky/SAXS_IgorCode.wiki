@@ -1,6 +1,43 @@
 # Release notes
 
-### 2017-11-05
+### 2018-07-05
+
+## Release of Irena 2.67 (and 2.66) and Nika 1.80 (and 1.79), Indra 1.95 (and 1.94)
+### ALL 
+Igor 8.0 tested. Updated Installer to version 1.07, prior version works, but throws error at users. 
+Converted all procedure files to UTF8 to prevent text encoding issues. 
+Nexus exporter - changed to use 1/angstrom for Q as sasView below 4.1.2 (probably below 4.3 at least) cannot convert Q units on import. Other necessary fixes also. 
+Nexus Importer - fixed and modified to be able to import NXcanSAS files from DAWN and Mantid. 
+
+### Irena 
+Size distribution - added power law slope to Background so one can subtract also low-q power law slope. Added buttons to perform power law fit and background fit. Added option to fit the parameters when data are added to the tool.
+Unified fit - modified how the limits and steps are handled when user set value to 0. Fixed Uncertainty analysis in Unified fit which seems to have failed on Igor 8. 
+Created depository for user contributed form factors on Github: https://github.com/jilavsky/SAXS_IgorCode/tree/master/User%20form%20factors%20for%20Irena
+Fixed Case spelling of USAXS Error data to SMR_Error and DSM_Error
+Plotting tool I - added control which enforces maximum number of items in legend (default=30). If more waves are in graph, legend gets decimated by necessary integer(2, 3, 4,...). First and last are always included. This presents selection of data names when too many data sets are used. 
+MergeData - added ability to fit-extrapolate data 1 at high q end and added possibility to fit arbitrary combination of merging parameters. Lots of changes. More capable and more complicated. 
+Unified Fit - added button "Copy/Swap level" which will move content of existing level to another level. 
+Checked that - with reduced functionality - code will work without Github distributed xops. 
+
+### Nika 
+1.80 7/7/2018
+Removed range selection controls and moved Save data options to its own tab "Save"
+Added ImageStatistics and control for user for delay between series of images. 
+Added font type and size control from configuration to be used for CCD image label. 
+Added ability to fix negative intensities over subtraction. Checkbox on Empty tab and if checked, ~1.5*abs(V_min) is added to ALL points intensities. 
+Modified main interface to have radio buttons and only one button for action. This makes cleaner interface as some controls can be hidden. Unluckily, panel is now higher by 20 points. 
+Added support for ALS SRoXS soft energy beamline. 
+Improved 9IDC USAXS support. 
+Added more masking options into main panel listbox right click. 
+Checked that - with reduced functionality - code will work without Github distributed xops. 
+Bug fix - changed ki/kout single precision waves to double precision. This caused issues under very small angles when data were unintentionally binned to less points what should have been produced. This is very old bug causing issues at very small Q vectors with short wavelengths and no beamstops.  
+
+### Indra 
+Modified behavior of Automatic blank selection in GUI.
+Fixed Case spelling of USAXS Error data to SMR_Error and DSM_Error.
+Added ability to smooth R_Int data - suitable mostly for Blank where it removes noise from the blank. Should reduce noise of the USAXS data. 
+Added masking options into FLyscan panel Listbox. 
+Checked that - with reduced functionality - code will work without Github distributed xops. 
 
 ## Release of Irena 2.65 and Nika 1.78, Indra 1.93
 ### ALL 
