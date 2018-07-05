@@ -2,7 +2,7 @@
 
 ### 2018-07-05
 
-## Release of Irena 2.67 (and 2.66) and Nika 1.80 (and 1.79), Indra 1.95 (and 1.94)
+## Release of Irena 2.67, Nika 1.80, and Indra 1.95
 ### ALL 
 Igor 8.0 tested. Updated Installer to version 1.07, prior version works, but throws error at users. 
 Converted all procedure files to UTF8 to prevent text encoding issues. 
