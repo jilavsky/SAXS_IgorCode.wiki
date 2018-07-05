@@ -5,7 +5,7 @@ _Abeles64.xop_, _GenCurveFit64.xop_, _MonteCarlo64.xop_, and _XMLutils64.xop_ (i
 **NOTE**: delete files with extension xop, do not delete HDF5.xop link. You can leave ihf files there. 
 
 ## Igor 8 on OSX 10.11 and before - blank windows problem
-Igor 8 for OSX cannot reliably run of older versions of OX (10.11 and before). This is due to some incompatibility in Qt system. For more details see second question here: [https://www.igorpro.net/igor-pro-8-faq/](https://www.igorpro.net/igor-pro-8-faq/) . 
+Igor 8 for OSX may not reliably run on OSX 10.11 (may be 10.10 and older also). This is due to some incompatibility in Qt system. For more details see second question here: [https://www.igorpro.net/igor-pro-8-faq/](https://www.igorpro.net/igor-pro-8-faq/) . 
 
 ## Panels are smaller than the content in them
 This is known issue on high-resolution displays in Igor Pro 7 on Windows. Note, that Windows 10 are easier to handle than Widows 7. If the display has very high density of points, more than human reasonable points used to display content some users choose to use larger resolution (e.g.,  2500x1200 pixels) and to make content readable they use larger fonts. Unluckily, this confuses Igor Pro and while panels are created with proper size, content is placed inside the panel incorrectly. Not every combination of resolutions and font sizes causes problems... February 2017 versions will try to identify this situation and provide, on compile, following instructions in the history area:
