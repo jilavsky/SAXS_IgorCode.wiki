@@ -1,6 +1,6 @@
 # List of known issues and know workarounds
 ## Igor 8 on OSX - xop problem
-### 8-3-2018 fixed in Master version. After testing will create beta version.
+### 8-3-2018 --- fixed in Master version. After testing will create beta version.
 Igor 8 for OSX introduced change in xop which makes Igor 7 xops, distributed with current release of Irena incompatible with Igor 8. On load Igor 8 (OSX version) will generate for each xop error reading":"The XOP is incompatible with this version of Igor...." It is not practical to make changes to installer as I expect to have compatible xops soon. In the mean time, if you get this error, delete following xops from your /Users/YourHomeFolderName/Documents/Wavemetrics/Igor Pro 8 User Procedures/Igor Extensions (64-bit)/:
 _Abeles64.xop_, _GenCurveFit64.xop_, _MonteCarlo64.xop_, and _XMLutils64.xop_ (if they are there). Note, that _SANSAnalysis64.xop_ has been already updated, so if you have issues with this one, reinstall xops and then delete the ones listed. 
 **NOTE**: delete files with extension xop, do not delete HDF5.xop link. You can leave ihf files there. 
