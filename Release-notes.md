@@ -1,5 +1,19 @@
 # Release notes
 
+### 2018-08-11 Beta
+## BETA Release of Irena 2.68, Nika 1.81, and Indra 1.96 BETA
+### ALL 
+* Igor 8 OSX XOPs now available. Version 2.0 of 64-bit xops. 
+* Fix mailman links, remove non functioning menu items to open pdf manual and other tstuff which does not exist anymore. 
+
+### Irena 
+* Control procedures - increases speed about twice of generating the menu strings. 
+* ASCII SAS data import - improve importing of slit smeared data. 
+* Unified fit - add left axis units which match units inside the Intensity wave note. 
+* Size distribution, Guinier-Porod, Analytical models, SADiffraction - add left axis units which match units inside the Intensity wave note. 
+* Plotting - remove CanSAS data type. Not used... 
+
+
 ### 2018-07-05
 
 ## Release of Irena 2.67, Nika 1.80, and Indra 1.95
