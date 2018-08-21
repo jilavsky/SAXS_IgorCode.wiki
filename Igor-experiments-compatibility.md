@@ -1,4 +1,4 @@
-# I have igor 6.37 and old Irena. Are Igor experiments from current Irena compatible with old Igor and Irena? 
+# I have Igor 6.37 and "old" Irena, are Igor experiments from current Irena compatible with my old Igor and Irena versions? 
 
 Irena has been upgraded and current version requires at least 7.05 version of Igor. 
 
