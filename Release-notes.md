@@ -1,5 +1,42 @@
 # Release notes
 
+
+### 2018-12-7 December 2018 
+## Release of Irena 2.68, Nika 1.81, and Indra 1.96 BETA
+### ALL 
+* Igor 8 OSX XOPs now available. Version 2.0 of 64-bit xops. 
+* Fix mailman links, remove non functioning menu items to open pdf manual and other tstuff which does not exist anymore. 
+
+### Irena 
+* Control procedures - increases speed about twice of generating the menu strings. 
+* ASCII SAS data import - improve importing of slit smeared data. 
+* Unified fit - add left axis units which match units inside the Intensity wave note. 
+* Size distribution, Guinier-Porod, Analytical models, SASDiffraction - add left axis units which match units inside the Intensity wave note. 
+* Size distribution - add new parameters introduced in version 2.67 to wave note and arrange their saving and recovery. Somehow this was forgotten during the original work. 
+* Plotting - remove CanSAS data type. Not used... 
+* Plotting tool - changed the mirror size axis to show 2pi/Q and modified label to "Diameter/dimension 2pi/q [A]" 
+* Modified "Configure GUI..." menu name and added warning on name shortening. Should generate dialog when names are too long and users are not using Igor 8 with long names enabled. Only once per Igor experiment.  
+* Evaluate Size distributions - fixed failure with data from Modeling (II) when user used Pop1 as non-size distribution and used Size distribution in higher Pops. GUI and parameter readout failed at that situation. Checked (and fixed) for data from Modeling package - using Number of Volume distribution and using Radius or Diameter. Previously problem was with Number density of particles and Specific surface area = all worked well only for Diameters. Needed to add hooks for Radius conversion as needed... 
+* Nexus export - fixed Nexus export to output files compatible with SasView (beta version for now). Should work with both desmeared and slit smeared data now. 
+* Merge data - added more functionality, ability to shift in Q data 1 as well as 2, and modified graph for WAXS and SAXS display. Completely reworked optimization routines to make all more robust and easier to fix. Removed lots of ugly repetitive code. 
+
+### Nika
+* Added circles on drawing which are in Q steps. Currently 12 log-spaced circles will be added, red color, with labels of Q values. 
+* Modified "Configure GUI..." menu name and added warning on name shortening. Should generate dialog when names are too long and users are not using Igor 8 with long names enabled. Only once per Igor experiment.  
+* Fixed GUI bug which was causing hang of Main Panel on Igor 8. Igor 8 bug, but due to coding bad practice. 
+* Fixed solid angle correction bug. It was multiplying by the solid angle instead of dividing by it. 
+* Modified 9ID data reduction to include solid angle correction. 
+* Added support for 12ID-C.
+* Fixed DND-CAT support to use current output model. 
+
+### Indra
+* Modified "Configure GUI..." menu name and added warning on name shortening. Should generate dialog when names are too long and users are not using Igor 8 with long names enabled. Only once per Igor experiment.  
+* Added checkbox to use for calibration FWHM of sample and not Blank. Variability of Blanks adds to uncertainty of the absolute intensity calibration. Usually sample FHWM is better measure of Solid angle. Will be overwritten if sample FWHM is too large (Multiple scattering). 
+* Improved on negative background subtractions... 
+* Added ability to overwrite Flyscan amplifier dead times. 
+* Fixed problem with color scale for amplifiers not showing correctly. 
+
+
 ### 2018-08-11 Beta
 ## BETA Release of Irena 2.68, Nika 1.81, and Indra 1.96 BETA
 ### ALL 
