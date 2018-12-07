@@ -1,8 +1,8 @@
 # Release notes
 
 
-### 2018-12-7 December 2018 
-## Release of Irena 2.68, Nika 1.81, and Indra 1.96 BETA
+### 2018-12-7 
+## Release of Irena 2.68, Nika 1.81, and Indra 1.96, December 2018 
 ### ALL 
 * Igor 8 OSX XOPs now available. Version 2.0 of 64-bit xops. 
 * Fix mailman links, remove non functioning menu items to open pdf manual and other tstuff which does not exist anymore. 
