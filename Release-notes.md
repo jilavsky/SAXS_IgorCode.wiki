@@ -1,8 +1,36 @@
 # Release notes
 
 
-### 2018-12-7 
-## Release of Irena 2.68, Nika 1.81, and Indra 1.96, December 2018 
+### 2020-02-09 
+## Release of Irena 2.69, Nika 1.82, and Indra 1.97, February 2020 
+
+### ALL 
+* Changed code compiler instruction to rtGLobals=3. This is less forgiving compile which prevents more accidental bugs, but may generate new errors in old code. Debugging took a long time.   
+
+### Irena 
+* 3D models - added new set of tools : 3DAggregate,
+* Due to verification issues, SAXSMorph code in release version of Irena is disabled. Use Master version if you want to test the code. 
+* Scripting tool - added save individual Populations data when running from Scripting tool. 
+* Added new group of Anisotropy characterization tools, first one is HOP - Hermans Orientation Parameter. 
+* Unified fit added info about k value on the panel.
+* Data manipulation II - fixed issues with liberal names and actually very long names. Now should create long names, if Igor 8 and user enabled it. 
+* Guinier-Porod - fixed fitting of structure factor parameters. Was not working at all (forgot to include that). 
+* Data picker - fixed use of root folder for data (BAD IDEA), use of weird characters in names (like [], etc=bad idea) and use of QIS data (not tested very well, do not have much test data).  
+* Create QRS folder structure should now handle also QIS data. 
+
+### Nika 
+* Main code - added Batch processing - this prevents display of images and all graphing updates. Speeds up code by 2-3x in my testing. Added info window when in use and comments in History since else it looks like Nika hangs.  
+* APS 12ID support fix. Added ability to read all many options how mask can be defined for goldaverage program. 
+* Changed Nika GSAS export file type to xye (was using old GSA). 
+* Modified to accept in Empty/Dark, Mask, Flood, etc. that tiff and tif files are the same. 
+* Allow for Azimuthal line angle negative values. NOTE: if AzAngle<0 ->>> internally equivalent to AzAngle = 180+ AzAngle.
+
+### Indra 
+* Added ability of Flyscanning data reduction to guess minimum useable q for data reduction. Based on intensity ratio between sample and blank - note, it is q dependent ratio. Black magic. 
+* Changed default number of USAXS points to 500, seems reasonable now. 
+
+
+### 2018-07-05
 ### ALL 
 * Igor 8 OSX XOPs now available. Version 2.0 of 64-bit xops. 
 * Fix mailman links, remove non functioning menu items to open pdf manual and other tstuff which does not exist anymore. 
