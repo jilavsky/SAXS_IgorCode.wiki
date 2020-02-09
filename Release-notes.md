@@ -32,7 +32,6 @@
 
 ### 2018-07-05
 ## Release of Irena 2.68, Nika 1.81, and Indra 1.96
-
 ### ALL 
 * Igor 8 OSX XOPs now available. Version 2.0 of 64-bit xops. 
 * Fix mailman links, remove non functioning menu items to open pdf manual and other tstuff which does not exist anymore. 
@@ -67,7 +66,6 @@
 * Fixed problem with color scale for amplifiers not showing correctly. 
 
 ### 2018-07-05
-
 ## Release of Irena 2.67, Nika 1.80, and Indra 1.95
 ### ALL 
 * Igor 8.0 tested. Updated Installer to version 1.07, prior version works, but throws error at users. 
