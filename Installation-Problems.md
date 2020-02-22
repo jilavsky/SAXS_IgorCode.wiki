@@ -3,7 +3,7 @@
 There are few suggestions which I keep sending to users first, when any installation problems occur. They are now listed here, please, try them and only of they don't work, let me know and work with me on figuring out why you cannot install the packages.
 
 But first: 
-Make sure you have the latest Installer version (currently v1.07) : [GHInstaller_IrenaNika_v1.0X.pxp](https://github.com/jilavsky/SAXS_IgorInstaller/blob/master/Igor_GitHub/GHInstaller_IrenaNika_v1.08.pxp?raw=true) 
+Make sure you have the latest Installer version (currently v1.09) : [GHInstaller_IrenaNika_v1.0X.pxp](https://github.com/jilavsky/SAXS_IgorInstaller/blob/master/Igor_GitHub/GHInstaller_IrenaNika_v1.09.pxp?raw=true) 
 Did you read them Inst_Help notebook when you opened the Installer.pxp file in Igor? 
 If you freshly installed Igor Pro, did you quit and start again? This will create needed folders. 
 
