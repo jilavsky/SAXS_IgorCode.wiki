@@ -7,7 +7,7 @@
 * Fractals - added optional use of Unified Fit Sphere form factor. This removes high-q Bessel function oscillations which are nto reasonable for most cases. 
 * Added Multi Data Plot tool, new tool to plot quickly many data sets. New ipf file... 
 * Added Metadata Browser tool, enables relatively easy extraction of values from metadata in wave notes. 
-* Added Basic fits tool, new tool and new capabilities. Guinier, Porod, Sphere and Spheroid, more to coem as needed
+* Added Basic fits tool, new tool and new capabilities. Guinier, Porod, Sphere and Spheroid, more to come as needed
 * Added group of bioSAS tools - specialized simple import, data averaging and buffer subtraction, etc. Linked to menu also some existing tools for other functions bioSAS needs Import ASCII, Average/Subtract/Scale tool, and PDDF + Molecular weight calculator. Uses ATSAS to get PDDF. 
 
 ### Nika
