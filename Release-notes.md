@@ -1,5 +1,23 @@
 # Release notes
 
+### 2020-04-20 
+## Release of Irena 2.691, Nika 1.821, and Indra 1.971, April 2020 
+
+### Irena
+* Fractals - added optional use of Unified Fit Sphere form factor. This removes high-q Bessel function oscillations which are nto reasonable for most cases. 
+* Added Multi Data Plot tool, new tool to plot quickly many data sets. New ipf file... 
+* Added Metadata Browser tool, enables relatively easy extraction of values from metadata in wave notes. 
+* Added Basic fits tool, new tool and new capabilities. Guinier, Porod, Sphere and Spheroid, more to coem as needed
+* Added group of bioSAS tools - specialized simple import, data averaging and buffer subtraction, etc. Linked to menu also some existing tools for other functions bioSAS needs Import ASCII, Average/Subtract/Scale tool, and PDDF + Molecular weight calculator. Uses ATSAS to get PDDF. 
+
+### Nika
+* Main panel - change sorting option "_001". This will now look from the end of name for first number. This is to help with NSLS samples names MyName_00001_waxs.ext etc. Will work for normal files Myname_0001.ext also. 
+* Attempt to fix NXcanSAS data importer. WIP, fixed just two basic types for now, waiting for test data. 
+* Fixed problem with Sector graph sometimes looking weird - apparently ImageLineProfile sometimes makes different point numbers and this needs to be accounted for. 
+* Add Sector graph which accounts for tilts, pre request. 
+
+### Indra
+* no change
 
 ### 2020-02-09 
 ## Release of Irena 2.69, Nika 1.82, and Indra 1.97, February 2020 
