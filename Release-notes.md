@@ -1,23 +1,33 @@
 # Release notes
 
-### 2020-04-20 
-## Release of Irena 2.691, Nika 1.821, and Indra 1.971, April 2020 
+### 2020-09-03 
+## Release of Irena 2.70, Nika 1.83, and Indra 1.98, September 2020 
 
 ### Irena
 * Fractals - added optional use of Unified Fit Sphere form factor. This removes high-q Bessel function oscillations which are nto reasonable for most cases. 
 * Added Multi Data Plot tool, new tool to plot quickly many data sets. New ipf file... 
 * Added Metadata Browser tool, enables relatively easy extraction of values from metadata in wave notes. 
 * Added Basic fits tool, new tool and new capabilities. Guinier, Porod, Sphere and Spheroid, more to come as needed
-* Added group of bioSAS tools - specialized simple import, data averaging and buffer subtraction, etc. Linked to menu also some existing tools for other functions bioSAS needs Import ASCII, Average/Subtract/Scale tool, and PDDF + Molecular weight calculator. Uses ATSAS to get PDDF. 
+* Added group of bioSAS tools - specialized simple import, data averaging and buffer subtraction, etc. Linked to menu also some existing tools for other functions bioSAS needs Import ASCII, Average/Subtract/Scale tool, PDDF + Molecular weight calculator (uses ATSAS to get PDDF), and Concentration series extrapolation tool.  
+* DataBrowser in Igor 8 : added Buttons to display w1 vs w2 and extract info from USAXS Folder name strings. Same tools are in Igor 9 right click. 
+* Added for every graph right click option to export as jpg and pxp. Also to duplicate graph (which Igor does on ctrl/cmd-D) but with duplicate of all data in the graph. 1D graphs only.  
+* WAXS - changed how JCPDS cards are named (using chemical name or formula+PDF number) + enabled long name support for Igor 8 and when user chooses. Added "Distance correction" for sticks. Tweaks calculated 2Theta angle using distance ratio correction.  
 
 ### Nika
 * Main panel - change sorting option "_001". This will now look from the end of name for first number. This is to help with NSLS samples names MyName_00001_waxs.ext etc. Will work for normal files Myname_0001.ext also. 
 * Attempt to fix NXcanSAS data importer. WIP, fixed just two basic types for now, waiting for test data. 
 * Fixed problem with Sector graph sometimes looking weird - apparently ImageLineProfile sometimes makes different point numbers and this needs to be accounted for. 
 * Add Sector graph which accounts for tilts, pre request. 
+* Fixed/modified Calibrated 2D data canSAS/nexus input, needed by SMI instrument from NSLS-II. 
+* DataBrowser in Igor 8 : added Buttons to display w1 vs w2 and extract info from USAXS Folder name strings. Same tools are in Igor 9 right click. 
+* Added for every graph right click option to export as jpg and pxp. Also to duplicate graph (which Igor does on ctrl/cmd-D) but with duplicate of all data in the graph. 1D graphs only.  
+
 
 ### Indra
-* no change
+* Added "Smart select Blank" for selection of Blank measured BEFORE the sample measurements. 
+* DataBrowser in Igor 8 : added Buttons to display w1 vs w2 and extract info from USAXS Folder name strings. Same tools are in Igor 9 right click. 
+* Added for every graph right click option to export as jpg and pxp. Also to duplicate graph (which Igor does on ctrl/cmd-D) but with duplicate of all data in the graph. 1D graphs only.  
+* Added new samplePlate tool for users to prepare command files.  
 
 ### 2020-02-09 
 ## Release of Irena 2.69, Nika 1.82, and Indra 1.97, February 2020 
