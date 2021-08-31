@@ -3,9 +3,15 @@
 There are few suggestions which I keep sending to users first, when any installation problems occur. They are now listed here, please, try them and only of they don't work, let me know and work with me on figuring out why you cannot install the packages.
 
 But first: 
-Make sure you have the latest Installer version (currently v1.09) : [GHInstaller_IrenaNika_v1.0X.pxp](https://github.com/jilavsky/SAXS_IgorInstaller/blob/master/Igor_GitHub/GHInstaller_IrenaNika_v1.09.pxp?raw=true) 
+Make sure you have the latest Installer version (currently v1.12) : [GHInstaller_IrenaNika_v1.0X.pxp](https://github.com/jilavsky/SAXS_IgorInstaller/blob/master/Igor_GitHub/GHInstaller_IrenaNika_v1.12.pxp?raw=true) 
 Did you read them Inst_Help notebook when you opened the Installer.pxp file in Igor? 
 If you freshly installed Igor Pro, did you quit and start again? This will create needed folders. 
+
+## Igor Pro versions compatibility
+Igor Pro 8 can use any current release, including beta releases (September 2021 information). 
+Igor Pro 9, released August 2021, requires July2021Beta release or later. September2020 regular release does not compile due to change in Igor Pro code from ~January 2021. 
+Igor Pro 7 is not supported anymore and the last compatible release is February2020. You also need older version of installer (version 1.10). Link to installer: https://github.com/jilavsky/SAXS_IgorInstaller/blob/master/Igor_GitHub/GHInstaller_IrenaNika_v1.10.pxp?raw=true run installer and choose February2020 as version you want to install. Higher versions will NOT run on Igor 7.08.
+Igor Pro 6 is really obsolete by now and distribution method used with it has failed due to increased security requirements today. If really needed, contact author for the zip file. But this code should not be used anymore. 
 
 ## Installation failed first time
 Most commonly zip file SAXS_IgorCode-MonthYear.zip is corrupted or files are corrupted during unzipping. This is common on Windows when network safety tools or antivirus software prevents my code from working right. Easy first solution: **Delete the zip file SAXS_IgorCode-MonthYear.zip and folder SAXS_IgorCode-MonthYear from your desktop and run again.** Sometimes it helps to run this second time while connected to different network connection (like home without overzealous facility IT).
