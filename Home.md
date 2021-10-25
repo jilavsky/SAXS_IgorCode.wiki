@@ -18,3 +18,5 @@ Irena is typically not used for analysis of data from most bio-SAXS experiments,
 **Indra** : is data reduction package for Bonse-Hart USAXS instrument, main part of the USAXS/SAXS/WAXS facility <http://usaxs.aps.anl.gov> at the beamline 9ID of the Advanced Photon Source <http://aps.anl.gov>, Argonne National Laboratory, IL, USA. This unique instrument measures, in one ~3 minutes scan, scatterer sizes in the sample from about 0.7 A to around 2 microns. Thanks to this uniquely large measured size range this instrument has currently no real competition in the world, at least as far as I know. 
 
 **Competition** : Number of competing packages can be found in various listings, e.g., <http://gisaxs.com/index.php/Software>, <http://smallangle.org/content/software>
+
+**Have questions?** Use our Gitter forum: https://gitter.im/SAXS_IgorCode/Lobby#
