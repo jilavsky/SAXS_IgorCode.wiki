@@ -1,5 +1,45 @@
 # Release notes
 
+
+### 2021-10-10 
+## Release of Irena 2.71, Nika 1.84, and Indra 1.99, October 2021 
+
+### Irena
+Igor 9 compatible. 
+* Fix All tools using the new Multi-GUI (MultiPlot, Simple Fits, bioSAXS...) to handle data with liberal names, apparently that was forgotten.  
+* New tools:
+* System Specific models - this is replacement of Analytical models with new GUI. Mostly working. Needs testing and may be add more functionality. 
+* Analyze Results - new tool with new GUI for analysis of results Irena produces. For now, Size distributions. Replaced Analyze Size Distribution tool. Can be extended as needed. 
+* Data Manipulation III - WIP, not finished yet. Multi sample selection tool and ability to modify data. Can delete data (finished). 
+* Simple Fits & Analysis tool - added 1D correlation model. 
+* All - changed wrong spelling Ploting into correct Plotting. This may leave some windows opened on restart. 
+* Fixed all fixed length wave names (hopefully). Now should use long names if user chooses so in Configuration for all waves and folders. 
+* Merge data tool - fix use of long folder names. It was not following user choice on use of long names. Add merging parameters into the wave note. 
+* Merge data tool - Added Optimization method: "Optimize Overlap, trim Data1" when data122 are trimmed at the very start of overlap, removing noise at overlap. 
+* Unified fit - fixed fitting problem when "Link B to G/Rg/P?" was selected, code was not refreshing calculated B during fitting. Caused misfits.  
+* Unified fit - set automatically k as P varies, this reduces clutter on GUI and behaves more reasonable. 
+* Multi data plotting tool - added Contour plot and Waterfall plot. 
+* Export data tool - add option to export SAXS/WAXS data against Q, d, or Two theta. 
+* Form factor - add disk form factor with thickness as dimension. 
+* Structure factor - added Distorted crystal SF. 
+* ASCII export - fix export of USAXS data to ASCII which failed to export correct Q values.  
+
+
+### Nika
+* Igor 9 compatible. 
+* Fixed all fixed length wave names (hopefully). Now should use long names if user chooses so in Configuration for all waves and folders. 
+* Fixed edf importer which developed bugs over time due to changes in detector software. 
+* Add new Eiger detector dimensions to Pilatus detector options. 
+
+
+### Indra
+* Fixed all fixed length wave names (hopefully). Now should use long names if user chooses so in Configuration for all waves and folders. 
+* Sample Survey tool -  multiple row selection enabled, Clipboard now handles multiple rows. Manual updated. Added ability to import image from jpg/tiff/gif... files
+* Minor changes to various setting to make user life easier.
+* Step scanning in BlueSky (uses Nexus file) now fully supported and well tested. 
+
+
+
 ### 2020-09-03 
 ## Release of Irena 2.70, Nika 1.83, and Indra 1.98, September 2020 
 
