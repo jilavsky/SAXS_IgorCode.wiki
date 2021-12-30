@@ -15,4 +15,4 @@ If the experiment would have newer panels opened, you may see some weird behavio
 Also note, that some tools added new capabilities. If you would use, e.g., upgraded Size distribution tool, which added Power law background and stored result, this result would not be meaningful on old Size distribution version which has only flat background. It would not recover correct way and it could be bit of a mess. I am not sure if regular user hits this issue routinely, but this could be an issue. 
 
 ***
-Note, that Igor 8 is faster and better handles high resolution displays and Windows 10. Future versions of OSX will not even run Igor 6 (it is 32 bits only). If you can upgrade, it may good thing to do.  
+Note, that Igor 9 is faster and better handles high resolution displays and Windows 10. **UPGRADE**  
