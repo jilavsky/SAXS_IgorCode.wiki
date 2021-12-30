@@ -5,7 +5,7 @@
 ## Release of Irena 2.71, Nika 1.84, and Indra 1.99, October 2021 
 
 ### Irena
-Igor 9 compatible. 
+Igor 8.04 and 9.x compatible. 
 * Fix All tools using the new Multi-GUI (MultiPlot, Simple Fits, bioSAXS...) to handle data with liberal names, apparently that was forgotten.  
 * New tools:
 * System Specific models - this is replacement of Analytical models with new GUI. Mostly working. Needs testing and may be add more functionality. 
