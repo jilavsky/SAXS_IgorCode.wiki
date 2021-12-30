@@ -1,6 +1,14 @@
+# Igor 8 and 9 GUI compatibility issues
+
+Igor 9 introduced new panel scaling method which is more convenient than "hack" used by Irena & Nika in Igor 5 - 8. Unluckily, this creates compatibility issue when experiments saved on Igor 9 are opened on Igor 8 (and prior) AND when panels are left opened. During Igor panel recreation user gets error with unknown flag in recreation macro. Experiment recreation is aborted and user has partially loaded experiment which is difficult to use. All data are there, just macros are not loaded and will not load. At the same time, commands to load (Irena, Nika, or Indra) are not in Macros menu.  When this happens, follow these steps: 
+1. Open DataBrowser and make sure the checkbox "Strings" is checked
+2. Locate and delete following strings: root:Packages:USAXSItem1Str,root:Packages:SASItem1Str,root:Packages:Nika12DSASItem1Str
+3. Open Irena, Nika, or Indra (as you need) from the Macros menu now. They should be there after removing these strings. 
+
+
 # I have Igor 6.37 and "old" Irena/Nika, are Igor experiments from current version compatible with my old Igor and Irena/Nika versions? 
 
-Files from Igor 8 and current version of Irena/Nika can be opened in Igor 6.37 and used there - **IF you are NOT using long names**. Igor 8 introduced ability to name folders and waves/strings/variable with more than 32 characters (original Igor 1 - 7.07 limit). Now they can be 256 characters long. Igor experiments with these long names cannot be read by older versions of Igor Pro. Note, that there is switch in current version of Irena which user has to check to use long names, so by default this should be off and you should have no problems. 
+Files from Igor 8 & 9 and current version of Irena/Nika can be opened in Igor 6.37 and used there - **IF you are NOT using long names**. Igor 8 introduced ability to name folders and waves/strings/variable with more than 32 characters (original Igor 1 - 7.07 limit). Now they can be 256 characters long. Igor experiments with these long names cannot be read by older versions of Igor Pro. Note, that there is switch in current version of Irena which user has to check to use long names, so by default this should be off and you should have no problems. 
   
 If the experiment would have newer panels opened, you may see some weird behavior and usability issues. I try to protect against presence of old panel versions, but protecting user against newer ones is not possible. But if you close all Irena/Nika panels (or remove whole Irena/Nika) before saving the file, and assuming the experiment is not using long names, it should open without complaints in Igor 6.37. 
 
