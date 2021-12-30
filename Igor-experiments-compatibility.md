@@ -1,9 +1,9 @@
 # Igor 8 and 9 GUI compatibility issues
 
-Igor 9 introduced new panel scaling method which is more convenient than "hack" used by Irena & Nika in Igor 5 - 8. Unluckily, this creates compatibility issue when experiments saved in Igor 9 are opened in Igor 8 (and prior) while some scaled panels are left opened. During Igor experiment load, during panel recreation, user gets error about unknown flag in recreation macro. Experiment recreation is aborted and user is left with partially loaded experiment which is difficult to use. *Nothing bad happened, this is easy to fix* All data are there, just macros are not loaded and will not load. At the same time, commands to load (Irena, Nika, or Indra) are not in Macros menu.  When this happens, follow these steps: 
-1. Open DataBrowser and make sure the checkbox "Strings" is checked
+Igor 9 introduced new panel scaling method which is more convenient than "hack" used by Irena & Nika in Igor 5 - 8. Unluckily, this creates compatibility issue when experiments saved in Igor 9 are opened in Igor 8 (and prior) while some scaled panels are left opened. During Igor experiment load, during panel recreation, user gets error about unknown flag in recreation macro. Experiment recreation is aborted and user is left with partially loaded experiment which is difficult to use. **Nothing bad happened, this is easy to fix** All data are there, just macros are not loaded and will not load without user action. At the same time, commands to load (Load Irena SAS macros, Load Nika, or Load Indra, etc.) are not in Macros menu.  When this happens, follow these steps: 
+1. Open DataBrowser (Igor menu "Data") and make sure the checkbox "Strings" is checked
 2. Locate and delete following strings: root:Packages:USAXSItem1Str,root:Packages:SASItem1Str,root:Packages:Nika12DSASItem1Str
-3. Open Irena, Nika, or Indra (as you need) from the Macros menu now. They should be there after removing these strings. 
+3. Open Irena, Nika, or Indra (as you need) from the Macros menu now. Commands should be there after deleting these strings. 
 
 
 # I have Igor 6.37 and "old" Irena/Nika, are Igor experiments from current version compatible with my old Igor and Irena/Nika versions? 
