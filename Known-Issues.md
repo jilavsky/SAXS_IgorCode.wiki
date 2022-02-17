@@ -1,5 +1,8 @@
 # List of known issues and know workarounds
 
+## Reading Igor 9 saved experiments in Igor 8
+Igor 9 added option to scale Panels with scaling factor which was not available in Igor 8. This method is much better than what Irena and Nika are using in Igor 8 and before. However, Igor 8 does not understand the flag used to scale the panels and if you try to open Igor 9 saved experiment with opened panel in Igor 8, you get error on start. The solution here is to use leftmost button on dialog "Quit macro" (not "Abort experiment load" !), acknowledge what Igor wants you to know and then reopen the panel you are missing. The "Load Experiment Diagnostic" window can be dismissed, it is not really useful in this case. 
+
 ## Igor 8 on OSX 10.11 and before - blank windows problem
 Igor 8 for OSX may not reliably run on OSX 10.11 (may be 10.10 and older also). This is due to some incompatibility in Qt system. For more details see second question here: [https://www.igorpro.net/igor-pro-8-faq/](https://www.igorpro.net/igor-pro-8-faq/) . 
 
