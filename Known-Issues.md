@@ -6,7 +6,7 @@ Igor 9 added option to scale Panels with scaling factor which was not available 
 ## Non-standard file locations 
 Data file locations for HDF5 files need to be sensible - that is follow reasonable naming system. Basically, my code can parse usual Mac or Windows LOCAL names : C:\users\my Name\My Data Location\DataFolder or MacHD:users:my Name:My Data Location:DataFolder. If your path to data contains web addresses, (), {}, and many other special characters, HDF5 reading will fail and you get error that it cannot find data in the hdf5 file. Move the data on reasonably named location and try from there. 
 
-## cloud drive file locations 
+## Cloud drive file locations 
 Onedrive, Box, Dropbox, and many other cloud storage systems are currently mapped to look like local folders on user drives and are routinely available. Unluckily, files located on these storage systems may not be available when Igor tries to access them and this causes errors when loading data from these locations. The most common one I have seen is when users try to load hdf5 data files (e.g. in Nika hdf5 Nexus files). Somehow hdf5 file is properly opened, but its content is not available and therefore Igor reports that it cannot find the right number of data there ("More or less than 1 2D data set found, cannot handle this for now, stopping"). Solution is to move data onto local storage disk, even external USB disk if needed.  
 
 ## Reading HDF5 files with non standard compression 
