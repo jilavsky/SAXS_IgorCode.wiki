@@ -15,6 +15,9 @@ Onedrive, Box, Dropbox, and many other cloud storage systems are currently mappe
 ## Reading HDF5 files with non standard compression - Igor 8 only
 This is NOT issue in Igor 9, Igor 9 HDF5 contains most commonly used plugins already. HDF5 files (e.g., Nexus) can use compression to save space. Standard in HDF5 is GZIP, which is available in Igor by default. However, there are others (e.g., LZ4) used by specific software or devices (Dectris Eiger/Pilatus detectors use LZ4). Igor 8 on Windows can be relatively simply extended using plugins to read compressed data using these additional compressions. Instructions are here: https://www.wavemetrics.com/comment/22658#comment-22658 . Basically, you need to download plugins from links provided and place them in default location on each system. HDF5 in Igor will then pickup the plugins when needed and be able to *READ* these compressed data.   
 
+## Igor 9.02 - code does not compile
+Igor 9.02 changed one Wavemetrics procedure Nika is using and this caused issues with older code. Beta was released within 24 hours after release of Igor 9.02 which fixed this and July2023 release fixes this in regular release. 
+
 ## Igor 8 on OSX 10.11 and before - blank windows problem
 Igor 8 for OSX may not reliably run on OSX 10.11 (may be 10.10 and older also). This is due to some incompatibility in Qt system. For more details see second question here: [https://www.igorpro.net/igor-pro-8-faq/](https://www.igorpro.net/igor-pro-8-faq/) . 
 
