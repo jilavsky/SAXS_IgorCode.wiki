@@ -3,7 +3,7 @@
 There are few suggestions which I keep sending to users first, when any installation problems occur. They are now listed here, please, try them and only of they don't work, let me know and work with me on figuring out why you cannot install the packages.
 
 But first: 
-Make sure you have the latest Installer version (currently v1.12) : [GHInstaller_IrenaNika_v1.0X.pxp](https://github.com/jilavsky/SAXS_IgorInstaller/blob/master/Igor_GitHub/GHInstaller_IrenaNika_v1.12.pxp?raw=true) 
+Make sure you have the latest Installer version (currently v1.16) : [GHInstaller_IrenaNika_v1.xx.pxp](https://github.com/jilavsky/SAXS_IgorInstaller/blob/master/Igor_GitHub/GHInstaller_IrenaNika_v1.16.pxp?raw=true) 
 Did you read them Inst_Help notebook when you opened the Installer.pxp file in Igor? 
 If you freshly installed Igor Pro, did you quit and start again? This will create needed folders. 
 
@@ -15,6 +15,9 @@ If you freshly installed Igor Pro, did you quit and start again? This will creat
 *Igor Pro 7* is not supported anymore and the last compatible release is February2020. You also need older version of installer (version 1.10). Link to installer: https://github.com/jilavsky/SAXS_IgorInstaller/blob/master/Igor_GitHub/GHInstaller_IrenaNika_v1.10.pxp?raw=true run installer and choose February2020 as version you want to install. Higher versions will NOT run on Igor 7.08.
 
 *Igor Pro 6* is really obsolete by now and distribution method used with it has failed due to increased security requirements today. If really needed, contact author for the zip file. But this code should not be used anymore. 
+
+## Cloud/Network drives problems
+Multiple users reported, that they have problems installing and running Igor Pro macros when their home folder or any folder involved in installation is in iCloud/Box/Dropbox/NameYourSchool-WorkProvider cloud. These folders are unreliable as the files may look in system file viewer as present, but not be fully or at all on local storage media. Igor does not wait for any file to be downloaded locally as system expects and fails with installation or functions. Use *ONLY* local storage for installation and running macros. Note, that network drives have been found similarly unreliable for data files. I *strongly* suggest to first copy any data locally (e.g., external drive if needed) that trying to use them from network locations.  
 
 ## Installation failed first time
 Most commonly zip file SAXS_IgorCode-MonthYear.zip is corrupted or files are corrupted during unzipping. This is common on Windows when network safety tools or antivirus software prevents my code from working right. Easy first solution: **Delete the zip file SAXS_IgorCode-MonthYear.zip and folder SAXS_IgorCode-MonthYear from your desktop and run again.** Sometimes it helps to run this second time while connected to different network connection (like home without overzealous facility IT).
