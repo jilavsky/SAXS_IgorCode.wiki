@@ -1,0 +1,3 @@
+# Reading data from Tiled server - quick notes
+
+Tiled server is used at APS for BlueSky (https://github.com/bluesky/bluesky) data storage and access. Igor Pro (IP) USAXS code communicates with the Tiled server and extracts the scan data to plot them for user. The communication is done using custom URL commands to web server which returns json package. The json package is downloaded by IP an d parsed in memory to extract useful data. The  
