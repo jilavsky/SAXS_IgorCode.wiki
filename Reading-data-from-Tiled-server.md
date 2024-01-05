@@ -41,18 +41,36 @@ Now we need to select which data we want. We have at least two choices:
 
 ### Code:
 
-Case 1 is simple, append the UUID: _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/f8c83910-4adb-4207-a465-9ff0ff0e9cd2/_
+Case 1 is simple, append the **UUID/primary/data** : _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/f8c83910-4adb-4207-a465-9ff0ff0e9cd2/primary/data_   
 
 Case 2 has syntax: **?page[offset]=0&filter[time_range][condition][since]=FROM_START_TIME&filter[time_range][condition][until]=BEFORE_END_TIME&sort=time&filter[eq][condition][key]=plan_name&filter[eq][condition][value]="tune_a2rp"** 
 for example: 
 _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/idb_usaxs_retired_2023-12-05?page[offset]=0&page[limit]=250&filter[time_range][condition][since]=1678341600&filter[time_range][condition][until]=1678413600&filter[eq][condition][key]=plan_name&filter[eq][condition][value]="tune_a2rp"&filter[time_range][condition][timezone]=US/Central&sort=time_
 
 Explanation:
-1. **?page[offset]=0&&page[limit]=250** - start from first data set and include values for 250 data sets. Tiled has some limit on number of data which can be included and downloading in multiple chunks of known length guarantees I can get all. My code keep downloading 250 sets until resulting number is <250, then it ends. 
+1. **?page[offset]=0&&page[limit]=250** - start from first data set and include values for up to first 250 data sets. Tiled has some limit on number of data which can be included in a single document, so downloading in multiple chunks of known length makes it easier to download all. My code keep downloading 250 sets until resulting number is <250, then it ends. 
 2. **&filter[time_range][condition][since]=1678341600&filter[time_range][condition][until]=1678413600**  - this is time range. 24 hours in this case. 
-3. **&filter[eq][condition][key]=plan_name&filter[eq][condition][value]="tune_a2rp"** - include ONLY data sets for which metadata field "plan_name" is equal "tune_a2rp". 
+3. **&filter[eq][condition][key]=plan_name&filter[eq][condition][value]="tune_a2rp"** - include ONLY data sets for which metadata field "plan_name" is equal "tune_a2rp" . Not sure how this would work if the key name would not be unique in metadata of the dat set.  
 4. **&filter[time_range][condition][timezone]=US/Central** - use Central time zone (default is UTC which is bit confusing for users...)
 5. **&sort=time** - return sorted by time.
+
+## Data format
+
+To get json data format, we need to add ?format=json
+
+### Code:
+
+Append **?format=json** so we now have:    
+
+_http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/f8c83910-4adb-4207-a465-9ff0ff0e9cd2/primary/?format=json_   -   which returns json which contains all metadata, but no data.
+
+_http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/array/full/f8c83910-4adb-4207-a465-9ff0ff0e9cd2/primary/data/a_stage_r?format=json_         -   which returns json which contains 1D data for a_stage_r axis during the scan. If we wants to use this, we need to download each 1D array separately. 
+
+_http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/node/full/f8c83910-4adb-4207-a465-9ff0ff0e9cd2/primary/?format=json_         -   which returns (in our USAXS specific case) json which contains 4 arrays of 1D data, first is detector, second is scanned axis position, third is time per point.
+
+
+
+ 
 
 
 
