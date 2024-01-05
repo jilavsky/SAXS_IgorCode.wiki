@@ -4,6 +4,8 @@ Tiled server (https://blueskyproject.io/tiled/, https://github.com/bluesky/tiled
 
 The communication is done using custom URL commands to web server which returns json package. The json package is downloaded by IP and parsed in memory to extract useful data. Creating these custom URL is non trivial and it is Tiled version dependent. Documentation for Tiled is available, but large and challenge to read for non expert. Here are notes needed to understand the IP code in Indra (USAXS data reduction tool).   
 
+To figure out what is happening, one needs to build the URLs and test using web browser. Error messages echoed on the web page are actually useful. Also, Igor can download and print ASCII of FORMATTED json which can be placed in editor (BBedit, web browser) and and studied for the structure. 
+
 ## Server access
 
 Currently, Tiled server is running on computer usaxscontrol and is limited to use unencrypted protocol (http:). Therefore, it is limited to access inside APS or using vpn, this server cannot be accessed from outside APS. Tiled is currently running on port 8020, this can be changed in Tiled configuration. 
@@ -68,7 +70,11 @@ _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/array/full/f8c83910-4adb-4207-
 
 _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/node/full/f8c83910-4adb-4207-a465-9ff0ff0e9cd2/primary/?format=json_         -   which returns (in our USAXS specific case) json which contains 4 arrays of 1D data, first is detector, second is scanned axis position, third is time per point.
 
+## Reducing the amount of data 1 : null unused fields.
 
+To reduce the amount of data, we can tell Tiled which fields to keep: 
+**&fields=metadata** will null all other fields but metadata. It seems to be possible to include only specific high level blocks, not lower levels. Gets complicated, but messages on web page are actually informative.   
+**&omit_links=true** will null links to data (see what is returned in editor to understand). 
 
  
 
