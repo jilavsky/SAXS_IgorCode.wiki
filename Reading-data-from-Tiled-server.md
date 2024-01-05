@@ -95,10 +95,10 @@ NOTE: this changes structure of json.
 append **&select_metadata={detectors:start.detectors,motors:start.motors,plan_name:start.plan_name,time:start.time}** 
 
 
-Examples:
-Here is ONE data set 
+Example:
 
-FULL:   _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/idb_usaxs_retired_2023-12-05?page[offset]=0&page[limit]=1&filter[time_range][condition][since]=1678341600&filter[time_range][condition][until]=1678413600&filter[eq][condition][key]=plan_name&filter[eq][condition][value]=%22tune_ar%22&filter[time_range][condition][timezone]=US/Central&sort=time&fields=metadata&omit_links=true_
+
+**Here is ONE FULL data set **.  _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/idb_usaxs_retired_2023-12-05?page[offset]=0&page[limit]=1&filter[time_range][condition][since]=1678341600&filter[time_range][condition][until]=1678413600&filter[eq][condition][key]=plan_name&filter[eq][condition][value]=%22tune_ar%22&filter[time_range][condition][timezone]=US/Central&sort=time
 
 ```json
 {
@@ -107,7 +107,10 @@ FULL:   _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/idb_usaxs_retir
         "attributes": {
             "ancestors": ["idb_usaxs_retired_2023-12-05"],
             "structure_family": "container",
-            "specs": null,
+            "specs": [{
+                "name": "BlueskyRun",
+                "version": "1"
+            }],
             "metadata": {
                 "start": {
                     "uid": "d190fb2f-7935-4a32-ad7d-9bf4c53ec042",
@@ -193,11 +196,21 @@ FULL:   _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/idb_usaxs_retir
                     "duration": 7.855895519256592
                 }
             },
-            "structure": null,
-            "sorting": null,
+            "structure": {
+                "contents": null,
+                "count": 3
+            },
+            "sorting": [{
+                "key": "_",
+                "direction": 1
+            }],
             "data_sources": null
         },
-        "links": null,
+        "links": {
+            "self": "http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/metadata/idb_usaxs_retired_2023-12-05/d190fb2f-7935-4a32-ad7d-9bf4c53ec042",
+            "search": "http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/idb_usaxs_retired_2023-12-05/d190fb2f-7935-4a32-ad7d-9bf4c53ec042",
+            "full": "http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/node/full/idb_usaxs_retired_2023-12-05/d190fb2f-7935-4a32-ad7d-9bf4c53ec042"
+        },
         "meta": null
     }],
     "error": null,
@@ -212,20 +225,11 @@ FULL:   _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/idb_usaxs_retir
         "count": 136
     }
 }
+
 ```
 
-Shorter:
+**Shorter with links and other stuff nulled:**   _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/idb_usaxs_retired_2023-12-05?page[offset]=0&page[limit]=1&filter[time_range][condition][since]=1678341600&filter[time_range][condition][until]=1678413600&filter[eq][condition][key]=plan_name&filter[eq][condition][value]="tune_ar"&filter[time_range][condition][timezone]=US/Central&sort=time&fields=metadata&omit_links=true_
 
-
-```json
-{"data":[{"id":"27a3c3d2-b768-40fc-bcba-bfa013196448","attributes":{"ancestors":["idb_usaxs_retired_2023-12-05"],"structure_family":"container","specs":null,"metadata":{"detectors":["PD_USAXS"],"motors":["a_stage_r2p"]},"structure":null,"sorting":null,"data_sources":null},"links":null,"meta":null}],"error":null,"links":{"self":"http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/idb_usaxs_retired_2023-12-05?page[offset]=0&page[limit]=1","first":"http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/idb_usaxs_retired_2023-12-05?page[offset]=0&page[limit]=1","last":"http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/idb_usaxs_retired_2023-12-05?page[offset]=267&page[limit]=1","next":"http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/idb_usaxs_retired_2023-12-05?page[offset]=1&page[limit]=1","prev":null},"meta":{"count":267}}
-```
-
-
-
-_http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/idb_usaxs_retired_2023-12-05?page[offset]=0&page[limit]=1&filter[time_range][condition][since]=1678341600&filter[time_range][condition][until]=1678413600&filter[eq][condition][key]=plan_name&filter[eq][condition][value]="tune_ar"&filter[time_range][condition][timezone]=US/Central&sort=time&fields=metadata&omit_links=true_
-
-returns one json records (limit is set to 1 here):
 ```json
  {
    "data": [
@@ -370,11 +374,7 @@ returns one json records (limit is set to 1 here):
 }
 ```
  
-
-_http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/idb_usaxs_retired_2023-12-05?page[offset]=0&page[limit]=250&filter[time_range][condition][since]=1678341600&filter[time_range][condition][until]=1678413600&filter[eq][condition][key]=plan_name&filter[eq][condition][value]=%22tune_a2rp%22&filter[time_range][condition][timezone]=US/Central&sort=time&fields=metadata&omit_links=true&select_metadata={detectors:start.detectors,motors:start.motors}_
-
-returns much smaller document:
-
+**And ONLY selected fields** _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/idb_usaxs_retired_2023-12-05?page[offset]=0&page[limit]=250&filter[time_range][condition][since]=1678341600&filter[time_range][condition][until]=1678413600&filter[eq][condition][key]=plan_name&filter[eq][condition][value]=%22tune_a2rp%22&filter[time_range][condition][timezone]=US/Central&sort=time&fields=metadata&omit_links=true&select_metadata={detectors:start.detectors,motors:start.motors}_
 
 
 ```json
