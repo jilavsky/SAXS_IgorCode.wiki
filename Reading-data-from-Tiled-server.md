@@ -10,7 +10,7 @@ Currently, Tiled server is running on computer usaxscontrol and is limited to us
 
 ### Code: 
 
-all commands start with http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/... 
+all commands start with _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/_ 
 
 ## Data types available
 
@@ -18,10 +18,43 @@ Tiled provides access through few "endpoints" from which one can get different d
 
 1. endpoint "/search" provides access to metadata, optionally filtered. This way we can get basically everything else, than data themselves. 
 2. endpoint "/node/full" provides access to data, optionally filtered.   
+3. endpoint "/array/full" provides single array of data. 
 
 ### Code : 
 
-append to command /search or /node/full
+append to command **search** or **node/full** or **array/full** so by now we have for example _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/_
+
+## Next is catalog used
+
+for example "idb_usaxs_retired_2023-12-05" which is currently available on the server. 
+
+### Code: 
+
+append **idb_usaxs_retired_2023-12-05** so now we have _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/idb_usaxs_retired_2023-12-05/_
+
+## Data selection
+
+Now we need to select which data we want. We have at least two choices:
+
+1. We want specific data set, which is identified by its UUID, e.g. **f8c83910-4adb-4207-a465-9ff0ff0e9cd2** - these are scan identifiers used by BlueSky. 
+2. We want multiple data sets, which we can identify for example by range of dates/times/other metadata matches. BlueSky is using Python time (very large number in seconds). Note: Igor provides different time, so there is conversion (offset). 
+
+### Code:
+
+Case 1 is simple, append the UUID: _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/f8c83910-4adb-4207-a465-9ff0ff0e9cd2/_
+
+Case 2 has syntax: **?page[offset]=0&filter[time_range][condition][since]=FROM_START_TIME&filter[time_range][condition][until]=BEFORE_END_TIME&sort=time&filter[eq][condition][key]=plan_name&filter[eq][condition][value]="tune_a2rp"** 
+for example: 
+_http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/idb_usaxs_retired_2023-12-05?page[offset]=0&page[limit]=250&filter[time_range][condition][since]=1678341600&filter[time_range][condition][until]=1678413600&filter[eq][condition][key]=plan_name&filter[eq][condition][value]="tune_a2rp"&filter[time_range][condition][timezone]=US/Central&sort=time_
+
+Explanation:
+1. **?page[offset]=0&&page[limit]=250** - start from first data set and include values for 250 data sets. Tiled has some limit on number of data which can be included and downloading in multiple chunks of known length guarantees I can get all. My code keep downloading 250 sets until resulting number is <250, then it ends. 
+2. **&filter[time_range][condition][since]=1678341600&filter[time_range][condition][until]=1678413600**  - this is time range. 24 hours in this case. 
+3. **&filter[eq][condition][key]=plan_name&filter[eq][condition][value]="tune_a2rp"** - include ONLY data sets for which metadata field "plan_name" is equal "tune_a2rp". 
+4. **&filter[time_range][condition][timezone]=US/Central** - use Central time zone (default is UTC which is bit confusing for users...)
+5. **&sort=time** - return sorted by time.
+
+
 
 
 
