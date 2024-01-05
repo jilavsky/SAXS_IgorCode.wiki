@@ -10,5 +10,18 @@ Currently, Tiled server is running on computer usaxscontrol and is limited to us
 
 ### Code: 
 
-all commands start with http://usaxscontrol.xray.aps.anl.gov:8020
+all commands start with http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/... 
+
+## Data types available
+
+Tiled provides access through few "endpoints" from which one can get different data. 
+
+1. endpoint "/search" provides access to metadata, optionally filtered. This way we can get basically everything else, than data themselves. 
+2. endpoint "/node/full" provides access to data, optionally filtered.   
+
+### Code : 
+
+append to command /search or /node/full
+
+
 
