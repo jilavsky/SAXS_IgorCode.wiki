@@ -286,7 +286,44 @@ returns much smaller document:
 }
 
 
-
+{
+    "data": [{
+        "attributes": {
+            "ancestors": [
+                "idb_usaxs_retired_2023-12-05"
+            ],
+            "data_sources": null,
+            "metadata": {
+                "detectors": [
+                    "PD_USAXS"
+                ],
+                "motors": [
+                    "a_stage_r2p"
+                ],
+                "plan_name": "tune_a2rp",
+                "time": 1678341876.142742
+            },
+            "sorting": null,
+            "specs": null,
+            "structure": null,
+            "structure_family": "container"
+        },
+        "id": "27a3c3d2-b768-40fc-bcba-bfa013196448",
+        "links": null,
+        "meta": null
+    }],
+    "error": null,
+    "links": {
+        "first": "http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/idb_usaxs_retired_2023-12-05?page[offset]=0&page[limit]=1",
+        "last": "http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/idb_usaxs_retired_2023-12-05?page[offset]=267&page[limit]=1",
+        "next": "http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/idb_usaxs_retired_2023-12-05?page[offset]=1&page[limit]=1",
+        "prev": null,
+        "self": "http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/idb_usaxs_retired_2023-12-05?page[offset]=0&page[limit]=1"
+    },
+    "meta": {
+        "count": 267
+    }
+}
 
 
 
