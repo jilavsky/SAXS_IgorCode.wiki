@@ -95,7 +95,7 @@ Examples:
 _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/idb_usaxs_retired_2023-12-05?page[offset]=0&page[limit]=1&filter[time_range][condition][since]=1678341600&filter[time_range][condition][until]=1678413600&filter[eq][condition][key]=plan_name&filter[eq][condition][value]="tune_ar"&filter[time_range][condition][timezone]=US/Central&sort=time&fields=metadata&omit_links=true_
 
 returns one json records (limit is set to 1 here):
-
+```json
  {
    "data": [
       {
@@ -237,53 +237,14 @@ returns one json records (limit is set to 1 here):
       "count": 267
    }
 }
-
+```
  
 
 _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/idb_usaxs_retired_2023-12-05?page[offset]=0&page[limit]=250&filter[time_range][condition][since]=1678341600&filter[time_range][condition][until]=1678413600&filter[eq][condition][key]=plan_name&filter[eq][condition][value]=%22tune_a2rp%22&filter[time_range][condition][timezone]=US/Central&sort=time&fields=metadata&omit_links=true&select_metadata={detectors:start.detectors,motors:start.motors}_
 
 returns much smaller document:
 
-{
-   "data": [
-      {
-         "attributes": {
-            "ancestors": [
-               "idb_usaxs_retired_2023-12-05"
-            ],
-            "data_sources": null,
-            "metadata": {
-               "detectors": [
-                  "PD_USAXS"
-               ],
-               "motors": [
-                  "a_stage_r2p"
-               ],
-               "plan_name": "tune_a2rp",
-               "time": 1678341876.142742
-            },
-            "sorting": null,
-            "specs": null,
-            "structure": null,
-            "structure_family": "container"
-         },
-         "id": "27a3c3d2-b768-40fc-bcba-bfa013196448",
-         "links": null,
-         "meta": null
-      }
-   ],
-   "error": null,
-   "links": {
-      "first": "http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/idb_usaxs_retired_2023-12-05?page[offset]=0&page[limit]=1",
-      "last": "http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/idb_usaxs_retired_2023-12-05?page[offset]=267&page[limit]=1",
-      "next": "http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/idb_usaxs_retired_2023-12-05?page[offset]=1&page[limit]=1",
-      "prev": null,
-      "self": "http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/idb_usaxs_retired_2023-12-05?page[offset]=0&page[limit]=1"
-   },
-   "meta": {
-      "count": 267
-   }
-}
+
 
 ```json
 {
