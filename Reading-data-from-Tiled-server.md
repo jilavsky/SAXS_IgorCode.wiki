@@ -45,13 +45,13 @@ Now we need to select which data we want. We have at least two choices:
 
 ### Code:
 
-Case 1 - append the **UUID/primary/data** : _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/f8c83910-4adb-4207-a465-9ff0ff0e9cd2/primary/data_   
+Case 1 - to get specific data set, append the **UUID/primary/data** : _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/f8c83910-4adb-4207-a465-9ff0ff0e9cd2/primary/data_   
 
-Case 2 has syntax example : **?page[offset]=0&filter[time_range][condition][since]=FROM_START_TIME&filter[time_range][condition][until]=BEFORE_END_TIME&sort=time&filter[eq][condition][key]=plan_name&filter[eq][condition][value]="tune_a2rp"** 
+Case 2 - to get range of data sets - syntax example : **?page[offset]=0&filter[time_range][condition][since]=FROM_START_TIME&filter[time_range][condition][until]=BEFORE_END_TIME&sort=time&filter[eq][condition][key]=plan_name&filter[eq][condition][value]="tune_a2rp"** 
 for example: 
 _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/idb_usaxs_retired_2023-12-05?page[offset]=0&page[limit]=250&filter[time_range][condition][since]=1678341600&filter[time_range][condition][until]=1678413600&filter[eq][condition][key]=plan_name&filter[eq][condition][value]="tune_a2rp"&filter[time_range][condition][timezone]=US/Central&sort=time_
 
-Explanation:
+Explanation of syntax :
 1. **?page[offset]=0&&page[limit]=250** - start from first data set and include values for up to first 250 data sets. Tiled has some limit on number of data which can be included in a single document, so downloading in multiple chunks of known length makes it easier to download all. My code keep downloading in 250 sets until returned json contains less than 250 data sets, then it ends. 
 2. **&filter[time_range][condition][since]=1678341600&filter[time_range][condition][until]=1678413600**  - this is time range. 24 hours in this case. 
 3. **&filter[eq][condition][key]=plan_name&filter[eq][condition][value]="tune_a2rp"** - include ONLY data sets for which metadata field "plan_name" is equal "tune_a2rp" . Not sure how this would work if the key name would not be unique in metadata of the dat set.  
@@ -64,23 +64,21 @@ To get json data format, we need to add **?format=json**
 
 ### Code:
 
-Append **?format=json** so we now have:    
+Append **?format=json** :    
 
-_http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/f8c83910-4adb-4207-a465-9ff0ff0e9cd2/primary/?format=json_   -   which returns json which contains all metadata for this scan but no data.
+_http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/f8c83910-4adb-4207-a465-9ff0ff0e9cd2/primary/?format=json_   -  returns json which contains all metadata for this scan but no data.
 
-_http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/array/full/f8c83910-4adb-4207-a465-9ff0ff0e9cd2/primary/data/a_stage_r?format=json_         -   which returns json which contains 1D data for a_stage_r axis during the scan. If we wants to use this, we need to download each 1D array separately. Check the structure of the json, it is extremely simple with no metadata at all, should be useful for large data sets. 
+_http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/array/full/f8c83910-4adb-4207-a465-9ff0ff0e9cd2/primary/data/a_stage_r?format=json_         -  returns json which contains 1D data for a_stage_r axis during the scan. If we wants to use this, we need to download each 1D array separately. The structure of the json is extremely simple one one array with no metadata at all, should be useful for large data sets. 
 
-_http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/node/full/f8c83910-4adb-4207-a465-9ff0ff0e9cd2/primary/?format=json_         -   which returns (in our USAXS specific case) json which contains 4 arrays of 1D data, first is detector, second is scanned axis position, third is time per point. Structure of the json is bit more complicated, but also no metadata. 
+_http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/node/full/f8c83910-4adb-4207-a465-9ff0ff0e9cd2/primary/?format=json_         -   which returns (in our USAXS specific case) json which contains 4 arrays of 1D data, first is detector, second is scanned axis position, third is time per point. Structure of the json is only bit more complicated with 4 arrays and no metadata. 
 
 ## Reducing the amount of data 1 : null unused fields.
 
 To reduce the amount of data we are downloading, we can tell Tiled which fields to keep: 
 
-**&fields=metadata** will null all other fields but metadata. It seems to be possible to select only specific "enumeration members", listed are  'metadata', 'structure_family', 'structure', 'count', 'sorting', 'specs', 'data_sources'. Bit confusing what these mean at this time... 
-  
-**&omit_links=true** will null web links to data (see what is returned in editor to understand). 
-
-NOTE : these two commands do NOT change the structure of json file, other fields than selected (metadata) are simply set to null. Depending on amount of data in the fields, this may or may not reduce the size of json too much.
+**&fields=metadata** will null all other fields but metadata. It seems to be possible to select only very specific "enumeration members", options are  'metadata', 'structure_family', 'structure', 'count', 'sorting', 'specs', 'data_sources'. Bit confusing what these mean for me...  
+**&omit_links=true** will null web links to data. 
+NOTE : these commands do NOT change the structure of json file, other fields than metadata are simply set to null. Depending on amount of data in the fields, this may or may not reduce the size of json too much.
 
 ### Code:
 _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/idb_usaxs_retired_2023-12-05?page[offset]=0&page[limit]=250&filter[time_range][condition][since]=1678341600&filter[time_range][condition][until]=1678413600&filter[eq][condition][key]=plan_name&filter[eq][condition][value]="tune_a2rp"&filter[time_range][condition][timezone]=US/Central&sort=time&fields=metadata&omit_links=true_
@@ -88,7 +86,7 @@ _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/idb_usaxs_retired_2023-
 
 ## Reducing the amount of data 2: download ONLY selected metadata
 
-This is VERY efficient if one wants ONLY few items from the database, in this case we will itemize what is it we want. Note, that syntax is critical... Proper { , and : are critical. In our case I need only names of detector, motor, plan name and start time when collected. 
+This is VERY efficient if one wants ONLY few items from the database, in this case we will itemize what is it we want. Note, that syntax is critical... Proper { , and : are critical. In our case I need only UUID, names of detector, motor, plan name, and start time when collected to build user GUI tables. 
 NOTE: this changes structure of json. 
 
 ### Code:
