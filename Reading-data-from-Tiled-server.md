@@ -1,14 +1,14 @@
 # Reading data from Tiled server - quick notes
 
-Tiled server (https://blueskyproject.io/tiled/, https://github.com/bluesky/tiled) is used at APS for BlueSky (https://github.com/bluesky/bluesky) data storage and access. Igor Pro (IP) USAXS code (Indra) communicates with the Tiled server and extracts the scan data to plot them for user. Current version (1/2024) contains GUI and is limited to USAXS specific types of scans. Extending the code is possible, even though difficult to imagine for very generic case... 
+Tiled server (https://blueskyproject.io/tiled/, https://github.com/bluesky/tiled) is used at APS for BlueSky (https://github.com/bluesky/bluesky) data storage and access. Igor Pro (IP) USAXS code (Indra) communicates with the Tiled server and extracts the scan data to plot them for user. Current Indra version under development (1/2024) contains GUI and is limited to USAXS specific types of scans. Extending the code is possible, even though difficult to imagine for very generic case... 
 
-The communication is done using custom URL commands to web server which returns json package. The json package is downloaded by IP and parsed in memory to extract useful data. Creating these custom URL is non trivial and it is Tiled version dependent. Documentation for Tiled is available, but large and challenge to read for non expert. Here are notes needed to understand the IP code in Indra (USAXS data reduction tool).   
+The communication is done using custom URL commands to web server which returns json package. The json is downloaded by IP and parsed in memory to extract useful data. Creating these custom URL is non trivial and it is Tiled version dependent. Documentation for Tiled is available, but large and challenge to read for non expert. Here are notes needed to understand how IP code in Indra (USAXS data reduction tool) builds the URLs.   
 
-To figure out what is happening, one needs to build the URLs and test using web browser. Error messages echoed on the web page are actually useful. Also, Igor can download and print ASCII of FORMATTED json which can be placed in editor (BBedit, web browser) and and studied for the structure. 
+To figure out what is happening, one needs to build the URLs and test using web browser. Error messages echoed on the web page are actually useful. Once URL works on web browser (Firefox seems to work well), time to move to Igor, which can download json and print ASCII representation of it, FORMATTED, which can be copied and placed in editor (BBedit, web browser) and studied for the structure. 
 
 ## Server access
 
-Currently, Tiled server is running on computer usaxscontrol and is limited to use unencrypted protocol (http:). Therefore, it is limited to access inside APS or using vpn, this server cannot be accessed from outside APS. Tiled is currently running on port 8020, this can be changed in Tiled configuration. 
+Currently, Tiled server is running on computer called usaxscontrol and is limited to use unencrypted protocol (http:). Therefore, it is limited to access inside APS or using vpn, this server cannot be accessed from outside APS. Tiled is currently running on port 8020, this can be changed in Tiled configuration. 
 
 ### Code: 
 
@@ -25,32 +25,34 @@ Tiled provides access through few "endpoints" from which one can get different d
 ### Code : 
 
 append to command **search** or **node/full** or **array/full** so by now we have for example _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/_
+_http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/node/full/_
+_http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/array/full/_
 
-## Next is catalog used
+## Next is catalog name
 
-for example "idb_usaxs_retired_2023-12-05" which is currently available on the server. 
+for example "idb_usaxs_retired_2023-12-05" which is currently the one available on the usaxscontrol. 
 
 ### Code: 
 
-append **idb_usaxs_retired_2023-12-05** so now we have _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/idb_usaxs_retired_2023-12-05/_
+append **idb_usaxs_retired_2023-12-05** so now we have for example _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/idb_usaxs_retired_2023-12-05/_
 
 ## Data selection
 
 Now we need to select which data we want. We have at least two choices:
 
 1. We want specific data set, which is identified by its UUID, e.g. **f8c83910-4adb-4207-a465-9ff0ff0e9cd2** - these are scan identifiers used by BlueSky. 
-2. We want multiple data sets, which we can identify for example by range of dates/times/other metadata matches. BlueSky is using Python time (very large number in seconds). Note: Igor provides different time, so there is conversion (offset). 
+2. We want multiple data sets, which can identified by metadata - date/times/plan_name/any other metadata matches. Note: BlueSky is using UTC time - number in seconds since 1/1/1970 - while Igor provides time in seconds from 1/1/1904, so there is conversion described in IP help. 
 
 ### Code:
 
-Case 1 is simple, append the **UUID/primary/data** : _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/f8c83910-4adb-4207-a465-9ff0ff0e9cd2/primary/data_   
+Case 1 - append the **UUID/primary/data** : _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/f8c83910-4adb-4207-a465-9ff0ff0e9cd2/primary/data_   
 
-Case 2 has syntax: **?page[offset]=0&filter[time_range][condition][since]=FROM_START_TIME&filter[time_range][condition][until]=BEFORE_END_TIME&sort=time&filter[eq][condition][key]=plan_name&filter[eq][condition][value]="tune_a2rp"** 
+Case 2 has syntax example : **?page[offset]=0&filter[time_range][condition][since]=FROM_START_TIME&filter[time_range][condition][until]=BEFORE_END_TIME&sort=time&filter[eq][condition][key]=plan_name&filter[eq][condition][value]="tune_a2rp"** 
 for example: 
 _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/idb_usaxs_retired_2023-12-05?page[offset]=0&page[limit]=250&filter[time_range][condition][since]=1678341600&filter[time_range][condition][until]=1678413600&filter[eq][condition][key]=plan_name&filter[eq][condition][value]="tune_a2rp"&filter[time_range][condition][timezone]=US/Central&sort=time_
 
 Explanation:
-1. **?page[offset]=0&&page[limit]=250** - start from first data set and include values for up to first 250 data sets. Tiled has some limit on number of data which can be included in a single document, so downloading in multiple chunks of known length makes it easier to download all. My code keep downloading 250 sets until resulting number is <250, then it ends. 
+1. **?page[offset]=0&&page[limit]=250** - start from first data set and include values for up to first 250 data sets. Tiled has some limit on number of data which can be included in a single document, so downloading in multiple chunks of known length makes it easier to download all. My code keep downloading in 250 sets until returned json contains less than 250 data sets, then it ends. 
 2. **&filter[time_range][condition][since]=1678341600&filter[time_range][condition][until]=1678413600**  - this is time range. 24 hours in this case. 
 3. **&filter[eq][condition][key]=plan_name&filter[eq][condition][value]="tune_a2rp"** - include ONLY data sets for which metadata field "plan_name" is equal "tune_a2rp" . Not sure how this would work if the key name would not be unique in metadata of the dat set.  
 4. **&filter[time_range][condition][timezone]=US/Central** - use Central time zone (default is UTC which is bit confusing for users...)
@@ -58,24 +60,27 @@ Explanation:
 
 ## Data format
 
-To get json data format, we need to add ?format=json
+To get json data format, we need to add **?format=json**
 
 ### Code:
 
 Append **?format=json** so we now have:    
 
-_http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/f8c83910-4adb-4207-a465-9ff0ff0e9cd2/primary/?format=json_   -   which returns json which contains all metadata, but no data.
+_http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/f8c83910-4adb-4207-a465-9ff0ff0e9cd2/primary/?format=json_   -   which returns json which contains all metadata for this scan but no data.
 
-_http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/array/full/f8c83910-4adb-4207-a465-9ff0ff0e9cd2/primary/data/a_stage_r?format=json_         -   which returns json which contains 1D data for a_stage_r axis during the scan. If we wants to use this, we need to download each 1D array separately. 
+_http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/array/full/f8c83910-4adb-4207-a465-9ff0ff0e9cd2/primary/data/a_stage_r?format=json_         -   which returns json which contains 1D data for a_stage_r axis during the scan. If we wants to use this, we need to download each 1D array separately. Check the structure of the json, it is extremely simple with no metadata at all, should be useful for large data sets. 
 
-_http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/node/full/f8c83910-4adb-4207-a465-9ff0ff0e9cd2/primary/?format=json_         -   which returns (in our USAXS specific case) json which contains 4 arrays of 1D data, first is detector, second is scanned axis position, third is time per point.
+_http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/node/full/f8c83910-4adb-4207-a465-9ff0ff0e9cd2/primary/?format=json_         -   which returns (in our USAXS specific case) json which contains 4 arrays of 1D data, first is detector, second is scanned axis position, third is time per point. Structure of the json is bit more complicated, but also no metadata. 
 
 ## Reducing the amount of data 1 : null unused fields.
 
-To reduce the amount of data, we can tell Tiled which fields to keep: 
-**&fields=metadata** will null all other fields but metadata. It seems to be possible to include only specific high level blocks, not lower levels. Gets complicated, but messages on web page are actually informative.   
-**&omit_links=true** will null links to data (see what is returned in editor to understand). 
-NOTE : this does NOT change the structure of json file, some fields are simply set to null. Depending on amount of data in the fields, this may or may not reduce the size of json too much.
+To reduce the amount of data we are downloading, we can tell Tiled which fields to keep: 
+
+**&fields=metadata** will null all other fields but metadata. It seems to be possible to select only specific "enumeration members", listed are  'metadata', 'structure_family', 'structure', 'count', 'sorting', 'specs', 'data_sources'. Bit confusing what these mean at this time... 
+  
+**&omit_links=true** will null web links to data (see what is returned in editor to understand). 
+
+NOTE : these two commands do NOT change the structure of json file, other fields than selected (metadata) are simply set to null. Depending on amount of data in the fields, this may or may not reduce the size of json too much.
 
 ### Code:
 _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/idb_usaxs_retired_2023-12-05?page[offset]=0&page[limit]=250&filter[time_range][condition][since]=1678341600&filter[time_range][condition][until]=1678413600&filter[eq][condition][key]=plan_name&filter[eq][condition][value]="tune_a2rp"&filter[time_range][condition][timezone]=US/Central&sort=time&fields=metadata&omit_links=true_
@@ -91,6 +96,132 @@ append **&select_metadata={detectors:start.detectors,motors:start.motors,plan_na
 
 
 Examples:
+Here is ONE data set 
+
+FULL:   _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/idb_usaxs_retired_2023-12-05?page[offset]=0&page[limit]=1&filter[time_range][condition][since]=1678341600&filter[time_range][condition][until]=1678413600&filter[eq][condition][key]=plan_name&filter[eq][condition][value]=%22tune_ar%22&filter[time_range][condition][timezone]=US/Central&sort=time&fields=metadata&omit_links=true_
+
+```json
+{
+    "data": [{
+        "id": "d190fb2f-7935-4a32-ad7d-9bf4c53ec042",
+        "attributes": {
+            "ancestors": ["idb_usaxs_retired_2023-12-05"],
+            "structure_family": "container",
+            "specs": null,
+            "metadata": {
+                "start": {
+                    "uid": "d190fb2f-7935-4a32-ad7d-9bf4c53ec042",
+                    "time": 1678341890.5996535,
+                    "pid": 1521928,
+                    "versions": {
+                        "apstools": "1.6.10",
+                        "area_detector_handlers": "0.0.10",
+                        "bluesky": "1.10.0",
+                        "databroker": "1.2.5",
+                        "epics_ca": "3.5.0",
+                        "epics": "3.5.0",
+                        "h5py": "3.8.0",
+                        "matplotlib": "3.6.3",
+                        "numpy": "1.23.5",
+                        "ophyd": "1.7.0",
+                        "pymongo": "4.3.3",
+                        "pyRestTable": "2020.0.7",
+                        "spec2nexus": "2021.2.5"
+                    },
+                    "EPICS_HOST_ARCH": "linux-x86_64",
+                    "login_id": "usaxs@usaxscontrol.xray.aps.anl.gov",
+                    "beamline_id": "APS 9-ID-C USAXS",
+                    "proposal_id": "testing",
+                    "scan_id": 441,
+                    "EPICS_CA_MAX_ARRAY_BYTES": "1280000",
+                    "epics_libca": "/home/beams11/USAXS/micromamba/envs/bluesky_2023_1/lib/python3.10/site-packages/epics/clibs/linux64/libca.so",
+                    "plan_type": "generator",
+                    "plan_name": "tune_ar",
+                    "detectors": ["PD_USAXS"],
+                    "motors": ["a_stage_r"],
+                    "num_points": 35,
+                    "num_intervals": 34,
+                    "plan_args": {
+                        "detectors": ["myScalerCH(prefix='9idcLAX:vsc:c0', name='scaler0', read_attrs=['channels', 'channels.chan04', 'channels.chan04.s', 'time'], configuration_attrs=['channels', 'channels.chan01', 'channels.chan01.chname', 'channels.chan01.preset', 'channels.chan01.gate', 'channels.chan04', 'channels.chan04.chname', 'channels.chan04.preset', 'channels.chan04.gate', 'count_mode', 'delay', 'auto_count_delay', 'freq', 'preset_time', 'auto_count_time', 'egu'])", "UsaxsArMotorTunable(prefix='9idcAERO:m6', name='a_stage_r', parent='a_stage', settle_time=0.0, timeout=None, read_attrs=['user_readback', 'user_setpoint'], configuration_attrs=['user_offset', 'user_offset_dir', 'velocity', 'acceleration', 'motor_egu', 'width', 'tolerance'])"],
+                        "num": 35,
+                        "args": ["UsaxsArMotorTunable(prefix='9idcAERO:m6', name='a_stage_r', parent='a_stage', settle_time=0.0, timeout=None, read_attrs=['user_readback', 'user_setpoint'], configuration_attrs=['user_offset', 'user_offset_dir', 'velocity', 'acceleration', 'motor_egu', 'width', 'tolerance'])", 8.843317482847699, 8.845117482847698],
+                        "per_step": "None"
+                    },
+                    "hints": {
+                        "dimensions": [[["a_stage_r"], "primary"]]
+                    },
+                    "plan_pattern": "inner_product",
+                    "plan_pattern_module": "bluesky.plan_patterns",
+                    "plan_pattern_args": {
+                        "num": 35,
+                        "args": ["UsaxsArMotorTunable(prefix='9idcAERO:m6', name='a_stage_r', parent='a_stage', settle_time=0.0, timeout=None, read_attrs=['user_readback', 'user_setpoint'], configuration_attrs=['user_offset', 'user_offset_dir', 'velocity', 'acceleration', 'motor_egu', 'width', 'tolerance'])", 8.843317482847699, 8.845117482847698]
+                    },
+                    "tune_md": {
+                        "width": 0.0018,
+                        "initial_position": 8.844217482847698,
+                        "time_iso8601": "2023-03-09 00:04:50.577816"
+                    },
+                    "tune_parameters": {
+                        "num": 35,
+                        "width": 0.0018,
+                        "initial_position": 8.844217482847698,
+                        "peak_choice": "com",
+                        "x_axis": "a_stage_r",
+                        "y_axis": "PD_USAXS"
+                    },
+                    "purpose": "tuner",
+                    "datetime": "2023-03-09 00:04:50.559486"
+                },
+                "stop": {
+                    "run_start": "d190fb2f-7935-4a32-ad7d-9bf4c53ec042",
+                    "time": 1678341898.455549,
+                    "uid": "385fb5c4-ec76-409b-afb2-1dba9607d837",
+                    "exit_status": "success",
+                    "reason": "",
+                    "num_events": {
+                        "baseline": 2,
+                        "primary": 35
+                    }
+                },
+                "summary": {
+                    "uid": "d190fb2f-7935-4a32-ad7d-9bf4c53ec042",
+                    "scan_id": 441,
+                    "timestamp": 1678341890.5996535,
+                    "datetime": "2023-03-09T00:04:50.599653",
+                    "plan_name": "tune_ar",
+                    "stream_names": ["aps_current_monitor", "baseline", "primary"],
+                    "duration": 7.855895519256592
+                }
+            },
+            "structure": null,
+            "sorting": null,
+            "data_sources": null
+        },
+        "links": null,
+        "meta": null
+    }],
+    "error": null,
+    "links": {
+        "self": "http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/idb_usaxs_retired_2023-12-05?page[offset]=0&page[limit]=1",
+        "first": "http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/idb_usaxs_retired_2023-12-05?page[offset]=0&page[limit]=1",
+        "last": "http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/idb_usaxs_retired_2023-12-05?page[offset]=136&page[limit]=1",
+        "next": "http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/idb_usaxs_retired_2023-12-05?page[offset]=1&page[limit]=1",
+        "prev": null
+    },
+    "meta": {
+        "count": 136
+    }
+}
+```
+
+Shorter:
+
+
+```json
+{"data":[{"id":"27a3c3d2-b768-40fc-bcba-bfa013196448","attributes":{"ancestors":["idb_usaxs_retired_2023-12-05"],"structure_family":"container","specs":null,"metadata":{"detectors":["PD_USAXS"],"motors":["a_stage_r2p"]},"structure":null,"sorting":null,"data_sources":null},"links":null,"meta":null}],"error":null,"links":{"self":"http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/idb_usaxs_retired_2023-12-05?page[offset]=0&page[limit]=1","first":"http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/idb_usaxs_retired_2023-12-05?page[offset]=0&page[limit]=1","last":"http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/idb_usaxs_retired_2023-12-05?page[offset]=267&page[limit]=1","next":"http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/idb_usaxs_retired_2023-12-05?page[offset]=1&page[limit]=1","prev":null},"meta":{"count":267}}
+```
+
+
 
 _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/idb_usaxs_retired_2023-12-05?page[offset]=0&page[limit]=1&filter[time_range][condition][since]=1678341600&filter[time_range][condition][until]=1678413600&filter[eq][condition][key]=plan_name&filter[eq][condition][value]="tune_ar"&filter[time_range][condition][timezone]=US/Central&sort=time&fields=metadata&omit_links=true_
 
