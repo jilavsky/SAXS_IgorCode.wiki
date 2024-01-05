@@ -324,8 +324,3 @@ returns much smaller document:
         "count": 267
     }
 }
-
-
-
-
-
