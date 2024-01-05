@@ -285,6 +285,7 @@ returns much smaller document:
    }
 }
 
+```json
 {
     "data": [{
         "attributes": {
@@ -323,3 +324,4 @@ returns much smaller document:
         "count": 267
     }
 }
+```
