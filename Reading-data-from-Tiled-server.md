@@ -14,6 +14,14 @@ Currently, Tiled server is running on computer called usaxscontrol and is limite
 
 all commands start with _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/_ 
 
+## Catalogs available
+
+Tiled server can provide access to multiple catalogs. We need to figure out which ones are available. 
+
+### Code:
+
+This command _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/?fields=&sort=_ returns json with data which ids are names of catalogs. This is short and simple json to deal with. 
+
 ## Data types available
 
 Tiled provides access through few "endpoints" from which one can get different data. 
