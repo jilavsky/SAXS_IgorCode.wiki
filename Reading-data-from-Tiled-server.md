@@ -33,7 +33,9 @@ Tiled provides access through few "endpoints" from which one can get different d
 ### Code : 
 
 append to command **search** or **node/full** or **array/full** so by now we have for example _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/_
+
 _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/node/full/_
+
 _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/array/full/_
 
 ## Next is catalog name
