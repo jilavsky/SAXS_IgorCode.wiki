@@ -20,9 +20,7 @@ Currently, Tiled server is running on computer called usaxscontrol and is limite
 
 Tiled server can provide access to multiple catalogs. We need to figure out which ones are available. 
 
-### Code:
-
-This command _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/?fields=&sort=_ returns json with data which ids are names of catalogs. This is short and simple json to deal with. 
+***Code:***  this command _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/?fields=&sort=_ returns json with data which ids are names of catalogs. This is short and simple json to deal with. 
 
 ## Data types available
 
@@ -32,9 +30,7 @@ Tiled provides access through few "endpoints" from which one can get different d
 2. endpoint "/node/full" provides access to data, optionally filtered.   
 3. endpoint "/array/full" provides single array of data. 
 
-### Code : 
-
-append to command **search** or **node/full** or **array/full** so by now we have for example _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/_
+***Code:***  append to command **search** or **node/full** or **array/full** so by now we have for example _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/_
 
 _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/node/full/_
 
@@ -44,9 +40,7 @@ _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/array/full/_
 
 for example "idb_usaxs_retired_2023-12-05" which is currently the one available on the usaxscontrol. 
 
-### Code: 
-
-append **idb_usaxs_retired_2023-12-05** so now we have for example _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/idb_usaxs_retired_2023-12-05/_
+***Code:***  append **idb_usaxs_retired_2023-12-05** so now we have for example _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/idb_usaxs_retired_2023-12-05/_
 
 ## Data selection
 
@@ -55,7 +49,7 @@ Now we need to select which data we want. We have at least two choices:
 1. We want specific data set, which is identified by its UUID, e.g. **f8c83910-4adb-4207-a465-9ff0ff0e9cd2** - these are scan identifiers used by BlueSky. 
 2. We want multiple data sets, which can identified by metadata - date/times/plan_name/any other metadata matches. Note: BlueSky is using UTC time - number in seconds since 1/1/1970 - while Igor provides time in seconds from 1/1/1904, so there is conversion described in IP help. 
 
-### Code:
+***Code:***  
 
 Case 1 - to get specific data set, append the **UUID/primary/data** : _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/f8c83910-4adb-4207-a465-9ff0ff0e9cd2/primary/data_   
 
@@ -74,9 +68,7 @@ Explanation of syntax :
 
 To get json data format, we need to add **?format=json**
 
-### Code:
-
-Append **?format=json** :    
+***Code:***  append **?format=json** :    
 
 _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/f8c83910-4adb-4207-a465-9ff0ff0e9cd2/primary/?format=json_   -  returns json which contains all metadata for this scan but no data.
 
@@ -92,8 +84,7 @@ To reduce the amount of data we are downloading, we can tell Tiled which fields 
 **&omit_links=true** will null web links to data. 
 NOTE : these commands do NOT change the structure of json file, other fields than metadata are simply set to null. Depending on amount of data in the fields, this may or may not reduce the size of json too much.
 
-### Code:
-_http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/idb_usaxs_retired_2023-12-05?page[offset]=0&page[limit]=250&filter[time_range][condition][since]=1678341600&filter[time_range][condition][until]=1678413600&filter[eq][condition][key]=plan_name&filter[eq][condition][value]="tune_a2rp"&filter[time_range][condition][timezone]=US/Central&sort=time&fields=metadata&omit_links=true_
+***Code:***  _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/idb_usaxs_retired_2023-12-05?page[offset]=0&page[limit]=250&filter[time_range][condition][since]=1678341600&filter[time_range][condition][until]=1678413600&filter[eq][condition][key]=plan_name&filter[eq][condition][value]="tune_a2rp"&filter[time_range][condition][timezone]=US/Central&sort=time&fields=metadata&omit_links=true_
  
 
 ## Reducing the amount of data 2: download ONLY selected metadata
@@ -101,8 +92,7 @@ _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/idb_usaxs_retired_2023-
 This is VERY efficient if one wants ONLY few items from the database, in this case we will itemize what is it we want. Note, that syntax is critical... Proper { , and : are critical. In our case I need only UUID, names of detector, motor, plan name, and start time when collected to build user GUI tables. 
 NOTE: this changes structure of json. 
 
-### Code:
-append **&select_metadata={detectors:start.detectors,motors:start.motors,plan_name:start.plan_name,time:start.time}** 
+***Code:***  append **&select_metadata={detectors:start.detectors,motors:start.motors,plan_name:start.plan_name,time:start.time}** 
 
 _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/idb_usaxs_retired_2023-12-05?page[offset]=0&page[limit]=250&filter[time_range][condition][since]=1678341600&filter[time_range][condition][until]=1678413600&filter[eq][condition][key]=plan_name&filter[eq][condition][value]="tune_a2rp"&filter[time_range][condition][timezone]=US/Central&sort=time&fields=metadata&omit_links=true&select_metadata={detectors:start.detectors,motors:start.motors,plan_name:start.plan_name,time:start.time}_
 
