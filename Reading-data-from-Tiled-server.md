@@ -14,9 +14,7 @@ To figure out what is happening, one needs to build the URLs and test using web 
 
 Currently, Tiled server is running on computer called usaxscontrol and is limited to use unencrypted protocol (http:). Therefore, it is limited to access inside APS or using vpn, this server cannot be accessed from outside APS. Tiled is currently running on port 8020, this can be changed in Tiled configuration. 
 
-### Code: 
-
-all commands start with _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/_ 
+***Code:***  all commands start with _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/_ 
 
 ## Catalogs available
 
