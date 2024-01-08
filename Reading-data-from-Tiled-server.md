@@ -436,7 +436,7 @@ _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/idb_usaxs_retired_2023-
 
 ### Traversing to catalog
 
-To find path to the catalog, one needs to identify the structure. Here are examples:
+To find path to the catalog, one needs to identify the URL structure (see at the beginning discussion on /api/v1/VERB/NOUN). Here is how it should be possible:
 
 _https://tiled-demo.blueskyproject.io/api/v1/search/?fields=&sort=_ This returns the list of catalogs on the server. This is json which contains as data catalog names and the only additional data are links to self. Let's follow the bmm in this case which provides this link:
 
