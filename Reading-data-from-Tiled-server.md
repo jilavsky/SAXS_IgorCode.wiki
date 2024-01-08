@@ -1,4 +1,6 @@
-# Reading data from Tiled server - quick notes
+# Reading data from Tiled server - HOWTO
+
+*This is of no interest to Irena and Nika users.*  
 
 Tiled server (https://blueskyproject.io/tiled/, https://github.com/bluesky/tiled) is used at APS for BlueSky (https://github.com/bluesky/bluesky) data storage and access. Igor Pro (IP) USAXS code (Indra) communicates with the Tiled server and extracts the scan data to plot them for user. Current Indra version under development (1/2024) contains GUI and is limited to USAXS specific types of scans. Extending the code is possible, even though difficult to imagine for very generic case... 
 
