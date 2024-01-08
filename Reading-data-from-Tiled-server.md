@@ -6,7 +6,7 @@ The communication is done using custom URL commands to web server which returns 
 
 To figure out what is happening, one needs to build the URLs and test using web browser. Error messages echoed on the web page are actually useful. Once URL works on web browser (Firefox seems to work well), time to move to Igor, which can download json and print ASCII representation of it, FORMATTED, which can be copied and placed in editor (BBedit, web browser) and studied for the structure. 
 
-*Some details on the URL structure.* There is standard part and catalog-related part. Nice description from Dan: _URLs are structured like /api/v1/VERB/NOUN, where VERB is something like /search, /metadata/, /array/full. NOUN is fully up to the catalog/application, it would be /{uuid} or /{beamline}/{uuid} or /raw/{beamline}/{uuid} or /whatever/you/want._ JIL note: This limits ability to support multiple catalogs/applications as we do not know the structure for unknown source. One could design code which traverses/discovers the structure, but that seems really complicated. Other option is to create string Prefix which would be catalog specific, potentially even user configurable. This may be TODO in the future.   
+*Some details on the URL structure.* There is standard part and catalog-related part. Nice description from Dan: _URLs are structured like /api/v1/VERB/NOUN, where VERB is something like /search, /metadata/, /array/full. NOUN is fully up to the catalog/application, it would be /{uuid} or /{beamline}/{uuid} or /raw/{beamline}/{uuid} or /whatever/you/want._ JIL note: This limits ability to support multiple catalogs/applications as we do not know the structure for unknown source. One could design code which traverses/discovers the structure, but that seems really complicated. Other option is to create string Prefix which would be catalog specific, potentially even user configurable. This may be TODO in the future, for suggestion how to do this, see Traversing to catalog at the end.   
 
 ## Server access
 
@@ -433,3 +433,34 @@ _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/idb_usaxs_retired_2023-
     }
 }
 ```
+
+### Traversing to catalog
+
+To find path to the catalog, one needs to identify the structure. Here are examples:
+
+_https://tiled-demo.blueskyproject.io/api/v1/search/?fields=&sort=_ This returns the list of catalogs on the server. This is json which contains as data catalog names and the only additional data are links to self. Let's follow the bmm in this case which provides this link:
+
+_https://tiled-demo.blueskyproject.io/api/v1/metadata/bmm_  This returns as data one data set, identifying structure family as container and has now links to self (same link), search (_https://tiled-demo.blueskyproject.io/api/v1/search/bmm_) and full. Let's try search:
+
+_https://tiled-demo.blueskyproject.io/api/v1/search/bmm_ and this returns lot more information, the one which shows that this catalog uses /raw/ 
+link for search: _https://tiled-demo.blueskyproject.io/api/v1/search/bmm/raw_ 
+link to full : _https://tiled-demo.blueskyproject.io/api/v1/node/full/bmm/raw_ 
+etc. 
+
+Now, let's try same for our idb_usaxs_retired_2023-12-05 catalog:
+
+_http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/?fields=&sort=_
+which provides
+link to self: _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/metadata/idb_usaxs_retired_2023-12-05_
+which provides
+link to search: _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/idb_usaxs_retired_2023-12-05_
+link to full : _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/node/full/idb_usaxs_retired_2023-12-05_ 
+
+These links can be used by the code to access the data. This would make the links to be dynamically configured for each catalog at the initialization time and need to be global variable, instead of constant as they are now. 
+
+
+
+
+
+
+
