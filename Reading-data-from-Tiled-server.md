@@ -6,6 +6,8 @@ The communication is done using custom URL commands to web server which returns 
 
 To figure out what is happening, one needs to build the URLs and test using web browser. Error messages echoed on the web page are actually useful. Once URL works on web browser (Firefox seems to work well), time to move to Igor, which can download json and print ASCII representation of it, FORMATTED, which can be copied and placed in editor (BBedit, web browser) and studied for the structure. 
 
+Some details on the URL structure. There is standard part and catalog-related part. Nice description from Dan: _URLs are structured like /api/v1/VERB/NOUN, where VERB is something like /search, /metadata/, /array/full. NOUN is fully up to the catalog/application, it would be /{uuid} or /{beamline}/{uuid} or /raw/{beamline}/{uuid} or /whatever/you/want._ This limits ability to support multiple catalogs/applications as we do not know the structure for unknown source. One could design code which discovers the structure, but that seems really complicated. Other option is to create string Prefix which would be catalog specific, potentially even user configurable. This may be TODO in the future.   
+
 ## Server access
 
 Currently, Tiled server is running on computer called usaxscontrol and is limited to use unencrypted protocol (http:). Therefore, it is limited to access inside APS or using vpn, this server cannot be accessed from outside APS. Tiled is currently running on port 8020, this can be changed in Tiled configuration. 
