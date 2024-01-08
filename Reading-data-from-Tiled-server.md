@@ -440,25 +440,21 @@ _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/idb_usaxs_retired_2023-
 
 To find path to the catalog, one needs to identify the URL structure (see at the beginning discussion on /api/v1/VERB/NOUN). Here is how it should be possible:
 
-_https://tiled-demo.blueskyproject.io/api/v1/search/?fields=&sort=_ This returns the list of catalogs on the server. This is json which contains as data catalog names and the only additional data are links to self. Let's follow the bmm in this case which provides this link:
+_https://tiled-demo.blueskyproject.io/api/v1/search/?fields=&sort=_ This returns the list of catalogs on the server. This is json which contains as data catalog names and the only additional data are URLs to themselves. Let's follow the bmm URL:
 
-_https://tiled-demo.blueskyproject.io/api/v1/metadata/bmm_  This returns as data one data set, identifying structure family as container and has now links to self (same link), search (_https://tiled-demo.blueskyproject.io/api/v1/search/bmm_) and full. Let's try search:
+_https://tiled-demo.blueskyproject.io/api/v1/metadata/bmm_  This returns as one data set info identifying structure family as container - and has URLs to self (same URL), search URL (_https://tiled-demo.blueskyproject.io/api/v1/search/bmm_) and full URL. Let's try to follow the search URL:
 
 _https://tiled-demo.blueskyproject.io/api/v1/search/bmm_ and this returns lot more information, the one which shows that this catalog uses /raw/ 
-link for search: _https://tiled-demo.blueskyproject.io/api/v1/search/bmm/raw_ 
-link to full : _https://tiled-demo.blueskyproject.io/api/v1/node/full/bmm/raw_ 
+URL for search: _https://tiled-demo.blueskyproject.io/api/v1/search/bmm/raw_ 
+URL to full : _https://tiled-demo.blueskyproject.io/api/v1/node/full/bmm/raw_ 
 etc. 
 
 Now, let's try same for our idb_usaxs_retired_2023-12-05 catalog:
 
 _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/?fields=&sort=_
-which provides
-link to self: _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/metadata/idb_usaxs_retired_2023-12-05_
-which provides
-link to search: _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/idb_usaxs_retired_2023-12-05_
-link to full : _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/node/full/idb_usaxs_retired_2023-12-05_ 
+which provides URL to self: _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/metadata/idb_usaxs_retired_2023-12-05_ ; which provides URL to search: _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/idb_usaxs_retired_2023-12-05_, URL to full : _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/node/full/idb_usaxs_retired_2023-12-05_, etc.  
 
-These links can be used by the code to access the data. This would make the links to be dynamically configured for each catalog at the initialization time and need to be global variable, instead of constant as they are now. 
+These URL can be used by the code to access the data. This would make the URL to be dynamically configured for each catalog at the initialization time and need to be stored global string, instead of string constant as they are now. 
 
 
 
