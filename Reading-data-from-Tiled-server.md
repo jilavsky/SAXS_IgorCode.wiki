@@ -428,11 +428,13 @@ _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/idb_usaxs_retired_2023-
 
 To find path to the catalog, one needs to identify the URL structure (see at the beginning discussion on /api/v1/VERB/NOUN). Here is how it should be possible:
 
-_https://tiled-demo.blueskyproject.io/api/v1/search/?fields=&sort=_ This returns the list of catalogs on the server. This is json which contains as data catalog names and the only additional data are URLs to themselves. Let's follow the bmm URL:
+_https://tiled-demo.blueskyproject.io/api/v1/search/?fields=&sort=_ This returns the list of catalogs on the server. This is json which contains as data catalog names and the only additional data are URLs to themselves. 
 
-_https://tiled-demo.blueskyproject.io/api/v1/metadata/bmm_  This returns as one data set info identifying structure family as container - and has URLs to self (same URL), search URL (_https://tiled-demo.blueskyproject.io/api/v1/search/bmm_) and full URL. Let's try to follow the search URL:
+Let's follow the bmm URL:
 
-_https://tiled-demo.blueskyproject.io/api/v1/search/bmm_ and this returns lot more information, the one which shows that this catalog uses /raw/ 
+_https://tiled-demo.blueskyproject.io/api/v1/metadata/bmm_         This returns as one data set info identifying structure family as container - and has URLs to self (same URL), search URL (_https://tiled-demo.blueskyproject.io/api/v1/search/bmm_) and full URL. Let's try to follow the search URL:
+
+_https://tiled-demo.blueskyproject.io/api/v1/search/bmm_    which returns information about ONE or just few branches here if this is part of path OR this returns lot more data sets, if we are already on data set level. For bmm it shows just on data set (container) which is /raw/ 
 URL for search: _https://tiled-demo.blueskyproject.io/api/v1/search/bmm/raw_ 
 URL to full : _https://tiled-demo.blueskyproject.io/api/v1/node/full/bmm/raw_ 
 etc. 
@@ -440,9 +442,14 @@ etc.
 Now, let's try same for our idb_usaxs_retired_2023-12-05 catalog:
 
 _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/?fields=&sort=_
-which provides URL to self: _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/metadata/idb_usaxs_retired_2023-12-05_ ; which provides URL to search: _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/idb_usaxs_retired_2023-12-05_, URL to full : _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/node/full/idb_usaxs_retired_2023-12-05_, etc.  
 
-These URL can be used by the code to access the data. This would make the URL to be dynamically configured for each catalog at the initialization time and need to be stored global string, instead of string constant as they are now. 
+which provides URL to self: _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/metadata/idb_usaxs_retired_2023-12-05_ 
+
+which provides URL to search: _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/idb_usaxs_retired_2023-12-05_, URL to full : _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/node/full/idb_usaxs_retired_2023-12-05_, etc.  
+
+Following the search _http://usaxscontrol.xray.aps.anl.gov:8020/api/v1/search/idb_usaxs_retired_2023-12-05_ URL returns, however, many data sets since we are already on the data level. This is UGLY... 
+
+We can find when we get to data level and extract from that URL the "NOUN" which can be used by the code to access the data. This would make the URL to be dynamically configured for each catalog at the initialization time and need to be stored global string, instead of string constant as they are now. 
 
 
 
